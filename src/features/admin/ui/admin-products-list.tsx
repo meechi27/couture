@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatPrice } from "@/features/admin/lib/format-price";
 import type { Product } from "@/features/products/product.types";
 
@@ -34,8 +35,13 @@ export function AdminProductsList({ products }: AdminProductsListProps) {
         <tbody className="divide-y divide-neutral-200 bg-white">
           {products.map((product) => (
             <tr key={product.id}>
-              <td className="break-words px-2 py-3 font-medium text-neutral-950 sm:px-4">
-                {product.name}
+              <td className="break-words px-2 py-3 sm:px-4">
+                <Link
+                  href={`/admin/products/${product.id}`}
+                  className="font-medium text-neutral-950 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+                >
+                  {product.name}
+                </Link>
               </td>
               <td className="break-words px-2 py-3 text-neutral-600 sm:px-4">
                 {product.category}
