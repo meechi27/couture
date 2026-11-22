@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { findProduct } from "@/features/products/lib/find-product";
 import { mockProducts } from "@/features/products/mock-products";
 import { notFound } from "next/navigation";
 import { DemandForm } from "@/features/demand/ui/demand-form";
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export default async function ProductDetails({ params }: ProductDetailsProps) {
     const { id } = await params;
-    const product = mockProducts.find((product) => product.id === id);
+    const product = findProduct(id);
 
     if (!product) {
         notFound();
