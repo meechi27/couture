@@ -5,6 +5,55 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AdminNavigation } from "@/features/admin/ui/admin-navigation";
 import { CloseIcon, MenuIcon } from "@/features/admin/ui/admin-icons";
 
+export function handleDrawerKeyDown(
+  event: Pick<KeyboardEvent, "key" | "preventDefault"> & {
+    shiftKey?: boolean;
+  },
+  drawerElement: HTMLElement | null,
+  activeElement: Element | null,
+  onClose: () => void,
+): void {
+  if (event.key === "Escape") {
+    onClose();
+    return;
+  }
+
+  if (event.key !== "Tab") {
+    return;
+  }
+
+  const focusableElements = Array.from(
+    drawerElement?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])',
+    ) ?? [],
+  );
+
+  if (focusableElements.length === 0) {
+    return;
+  }
+
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+
+  if (!drawerElement?.contains(activeElement)) {
+    event.preventDefault();
+    if (event.shiftKey) {
+      lastElement.focus();
+    } else {
+      firstElement.focus();
+    }
+    return;
+  }
+
+  if (event.shiftKey && activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
+  }
+}
+
 export function MobileAdminSidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -13,7 +62,11 @@ export function MobileAdminSidebar() {
 
   const closeAndRestoreFocus = useCallback(() => {
     setIsOpen(false);
-    window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+    } else {
+      menuButtonRef.current?.focus();
+    }
   }, []);
 
   useEffect(() => {
@@ -26,35 +79,12 @@ export function MobileAdminSidebar() {
     closeButtonRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeAndRestoreFocus();
-        return;
-      }
-
-      if (event.key !== "Tab") {
-        return;
-      }
-
-      const focusableElements = Array.from(
-        drawerRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled])',
-        ) ?? [],
+      handleDrawerKeyDown(
+        event,
+        drawerRef.current,
+        document.activeElement,
+        closeAndRestoreFocus,
       );
-
-      if (focusableElements.length === 0) {
-        return;
-      }
-
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault();
-        lastElement.focus();
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault();
-        firstElement.focus();
-      }
     }
 
     window.addEventListener("keydown", handleKeyDown);
