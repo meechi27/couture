@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { formatPrice } from "@/features/admin/lib/format-price";
 
 describe("formatPrice", () => {
+  it("formats zero price as USD", () => {
+    expect(formatPrice(0)).toBe("$0.00");
+  });
+
   it("formats whole-dollar prices as USD", () => {
     expect(formatPrice(57)).toBe("$57.00");
   });

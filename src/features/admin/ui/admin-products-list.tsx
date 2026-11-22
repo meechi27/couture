@@ -3,7 +3,7 @@ import { formatPrice } from "@/features/admin/lib/format-price";
 import type { Product } from "@/features/products/product.types";
 
 interface AdminProductsListProps {
-  products: Product[];
+  products: readonly Product[];
 }
 
 export function AdminProductsList({ products }: AdminProductsListProps) {
