@@ -7,52 +7,69 @@ interface AdminProductsListProps {
 }
 
 export function AdminProductsList({ products }: AdminProductsListProps) {
+  if (products.length === 0) {
+    return (
+      <section className="rounded-lg border border-neutral-200 bg-white px-6 py-12 text-center">
+        <h2 className="font-semibold text-neutral-950">No products found</h2>
+        <p className="mt-2 text-sm text-neutral-500">
+          Products will appear here once they are available.
+        </p>
+      </section>
+    );
+  }
+
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-200">
-      <table className="w-full table-fixed text-left text-sm md:table-auto">
-        <thead className="bg-neutral-50">
-          <tr>
-            <th
-              scope="col"
-              className="w-[45%] px-2 py-3 font-semibold text-neutral-900 sm:px-4 md:w-auto"
-            >
-              Name
-            </th>
-            <th
-              scope="col"
-              className="w-[35%] px-2 py-3 font-semibold text-neutral-900 sm:px-4 md:w-auto"
-            >
-              Category
-            </th>
-            <th
-              scope="col"
-              className="w-[20%] px-2 py-3 font-semibold text-neutral-900 sm:px-4 md:w-auto"
-            >
-              Price
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-neutral-200 bg-white">
-          {products.map((product) => (
-            <tr key={product.id}>
-              <td className="break-words px-2 py-3 sm:px-4">
-                <Link
-                  href={`/admin/products/${product.id}`}
-                  className="font-medium text-neutral-950 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
-                >
+    <section aria-label="Product list" className="space-y-3">
+      <div
+        aria-hidden="true"
+        className="hidden grid-cols-[minmax(14rem,2fr)_minmax(8rem,1fr)_8rem_7rem] items-center gap-4 px-4 py-2 text-xs font-medium text-neutral-500 md:grid"
+      >
+        <span>Product</span>
+        <span>Category</span>
+        <span>Price</span>
+        <span className="text-right">Action</span>
+      </div>
+
+      <div className="grid gap-3">
+        {products.map((product) => (
+          <article
+            key={product.id}
+            className="grid gap-4 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm md:grid-cols-[minmax(14rem,2fr)_minmax(8rem,1fr)_8rem_7rem] md:items-center"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div
+                aria-hidden="true"
+                className="flex size-12 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 text-sm font-semibold text-neutral-500"
+              >
+                {product.name.slice(0, 1).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <h2 className="break-words font-semibold text-neutral-950">
                   {product.name}
-                </Link>
-              </td>
-              <td className="break-words px-2 py-3 text-neutral-600 sm:px-4">
-                {product.category}
-              </td>
-              <td className="whitespace-nowrap px-2 py-3 text-neutral-900 sm:px-4">
-                {formatPrice(product.price)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+                </h2>
+                <p className="mt-1 text-xs text-neutral-500 md:hidden">
+                  {product.category}
+                </p>
+              </div>
+            </div>
+
+            <p className="hidden text-sm text-neutral-600 md:block">
+              {product.category}
+            </p>
+
+            <p className="text-sm font-semibold text-neutral-950">
+              {formatPrice(product.price)}
+            </p>
+
+            <Link
+              href={`/admin/products/${product.id}`}
+              className="inline-flex min-h-10 items-center justify-center rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 md:justify-self-end"
+            >
+              View
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

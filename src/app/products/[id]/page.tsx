@@ -7,6 +7,10 @@ interface ProductDetailsProps {
     params: Promise<{ id: string }>;
 }
 
+export function generateStaticParams() {
+    return mockProducts.map((product) => ({ id: product.id }));
+}
+
 export default async function ProductDetails({ params }: ProductDetailsProps) {
     const { id } = await params;
     const product = mockProducts.find((product) => product.id === id);

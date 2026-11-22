@@ -6,8 +6,7 @@ import { paginateProducts } from "@/features/products/lib/paginate-products";
 import { buildProductsHref } from "@/features/products/lib/build-products-href";
 import { SearchForm } from "@/features/products/ui/search-form";
 
-
-
+export const instant = false;
 
 interface ProductsPageProps {
   searchParams: Promise<{

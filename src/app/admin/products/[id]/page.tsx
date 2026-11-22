@@ -6,6 +6,10 @@ interface AdminProductDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
+export function generateStaticParams() {
+  return mockProducts.map((product) => ({ id: product.id }));
+}
+
 export default async function AdminProductDetailPage({
   params,
 }: AdminProductDetailPageProps) {
