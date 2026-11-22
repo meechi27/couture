@@ -2,18 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { adminNavigationItems } from "@/features/admin/admin-navigation";
+import {
+  adminNavigationItems,
+  isAdminNavigationItemActive,
+} from "@/features/admin/admin-navigation";
 import { AdminIcon } from "@/features/admin/ui/admin-icons";
 
 interface AdminNavigationProps {
   collapsed?: boolean;
   onNavigate?: () => void;
-}
-
-function isActivePath(pathname: string, href: string) {
-  return href === "/admin"
-    ? pathname === "/admin"
-    : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function AdminNavigation({
@@ -26,7 +23,7 @@ export function AdminNavigation({
     <nav aria-label="Admin navigation" className="mt-8">
       <ul className="space-y-1">
         {adminNavigationItems.map((item) => {
-          const isActive = isActivePath(pathname, item.href);
+          const isActive = isAdminNavigationItemActive(pathname, item.href);
 
           return (
             <li key={item.href}>
