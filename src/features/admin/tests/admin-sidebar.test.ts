@@ -58,6 +58,25 @@ describe("AdminNavigation", () => {
     expect(html).toContain('href="/products"');
     expect(html).toContain('aria-current="page"');
   });
+
+  it("omits visible text labels and adds accessible aria-label and title when collapsed", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminNavigation, {
+        collapsed: true,
+      }),
+    );
+
+    expect(html).toContain('aria-label="Overview"');
+    expect(html).toContain('title="Overview"');
+    expect(html).toContain('aria-label="Products"');
+    expect(html).toContain('title="Products"');
+    expect(html).toContain('aria-label="View store"');
+    expect(html).toContain('title="View store"');
+    // Ensure labels are not rendered as child text
+    expect(html).not.toContain(">Overview<");
+    expect(html).not.toContain(">Products<");
+    expect(html).not.toContain(">View store<");
+  });
 });
 
 describe("AdminSidebarProvider", () => {
@@ -184,17 +203,73 @@ describe("Mobile drawer focus trap and keyboard navigation", () => {
     const drawer = setupDrawer([first, middle, last]);
     const onClose = vi.fn();
 
+    const forwardEvent = {
+      key: "Tab",
+      shiftKey: false,
+      preventDefault: vi.fn(),
+    };
+
+    handleDrawerKeyDown(forwardEvent, drawer, middle, onClose);
+
+    expect(forwardEvent.preventDefault).not.toHaveBeenCalled();
+    expect(first.focus).not.toHaveBeenCalled();
+    expect(last.focus).not.toHaveBeenCalled();
+
+    const reverseEvent = {
+      key: "Tab",
+      shiftKey: true,
+      preventDefault: vi.fn(),
+    };
+
+    handleDrawerKeyDown(reverseEvent, drawer, middle, onClose);
+
+    expect(reverseEvent.preventDefault).not.toHaveBeenCalled();
+    expect(first.focus).not.toHaveBeenCalled();
+    expect(last.focus).not.toHaveBeenCalled();
+  });
+
+  it("traps focus when drawer has only a single focusable element", () => {
+    const only = createMockElement("only");
+    const drawer = setupDrawer([only]);
+    const onClose = vi.fn();
+
+    const forwardEvent = {
+      key: "Tab",
+      shiftKey: false,
+      preventDefault: vi.fn(),
+    };
+
+    handleDrawerKeyDown(forwardEvent, drawer, only, onClose);
+
+    expect(forwardEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(only.focus).toHaveBeenCalledTimes(1);
+
+    const reverseEvent = {
+      key: "Tab",
+      shiftKey: true,
+      preventDefault: vi.fn(),
+    };
+
+    handleDrawerKeyDown(reverseEvent, drawer, only, onClose);
+
+    expect(reverseEvent.preventDefault).toHaveBeenCalledTimes(1);
+    expect(only.focus).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not prevent default or crash when drawer has no focusable elements", () => {
+    const drawer = setupDrawer([]);
+    const onClose = vi.fn();
+
     const event = {
       key: "Tab",
       shiftKey: false,
       preventDefault: vi.fn(),
     };
 
-    handleDrawerKeyDown(event, drawer, middle, onClose);
+    handleDrawerKeyDown(event, drawer, null, onClose);
 
     expect(event.preventDefault).not.toHaveBeenCalled();
-    expect(first.focus).not.toHaveBeenCalled();
-    expect(last.focus).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it("ignores non-Tab and non-Escape keys", () => {
@@ -214,4 +289,3 @@ describe("Mobile drawer focus trap and keyboard navigation", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 });
-

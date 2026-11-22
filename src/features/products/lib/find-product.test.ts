@@ -13,7 +13,25 @@ describe("findProduct", () => {
     });
   });
 
+  it("returns boundary products across the mock dataset", () => {
+    const lastProduct = findProduct("100");
+
+    expect(lastProduct).toEqual({
+      id: "100",
+      name: "Cashmere Bag 100",
+      category: "Outerwear",
+      price: 300,
+    });
+  });
+
   it("returns undefined for an unknown ID", () => {
     expect(findProduct("unknown-id")).toBeUndefined();
+  });
+
+  it("returns undefined for empty, whitespace, or out-of-range IDs", () => {
+    expect(findProduct("")).toBeUndefined();
+    expect(findProduct("   ")).toBeUndefined();
+    expect(findProduct("0")).toBeUndefined();
+    expect(findProduct("9999")).toBeUndefined();
   });
 });

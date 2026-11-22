@@ -6,10 +6,19 @@ const productsHref = "/admin/products";
 const storeHref = "/products";
 
 describe("isAdminNavigationItemActive", () => {
-  it("activates only Overview on /admin", () => {
+  it("activates only Overview on exact /admin", () => {
     expect(isAdminNavigationItemActive("/admin", overviewHref)).toBe(true);
     expect(isAdminNavigationItemActive("/admin", productsHref)).toBe(false);
     expect(isAdminNavigationItemActive("/admin", storeHref)).toBe(false);
+  });
+
+  it("does not activate Overview on sub-routes of /admin", () => {
+    expect(isAdminNavigationItemActive("/admin/settings", overviewHref)).toBe(
+      false,
+    );
+    expect(isAdminNavigationItemActive("/admin/users", overviewHref)).toBe(
+      false,
+    );
   });
 
   it("activates Products on /admin/products", () => {
@@ -30,10 +39,18 @@ describe("isAdminNavigationItemActive", () => {
     ).toBe(true);
   });
 
-  it("activates View store on /products", () => {
+  it("activates View store on /products and nested store routes", () => {
     expect(isAdminNavigationItemActive("/products", overviewHref)).toBe(false);
     expect(isAdminNavigationItemActive("/products", productsHref)).toBe(false);
     expect(isAdminNavigationItemActive("/products", storeHref)).toBe(true);
+    expect(isAdminNavigationItemActive("/products/shoes", storeHref)).toBe(true);
+  });
+
+  it("does not activate on prefix-matching paths that lack segment boundaries", () => {
+    expect(isAdminNavigationItemActive("/admin-dashboard", overviewHref)).toBe(
+      false,
+    );
+    expect(isAdminNavigationItemActive("/products-all", storeHref)).toBe(false);
   });
 
   it("activates no item on unrelated paths", () => {

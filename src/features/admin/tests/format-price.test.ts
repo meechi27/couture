@@ -17,4 +17,12 @@ describe("formatPrice", () => {
   it("formats larger prices with thousands separators", () => {
     expect(formatPrice(1234.5)).toBe("$1,234.50");
   });
+
+  it("formats negative prices with standard USD representation", () => {
+    expect(formatPrice(-15.5)).toBe("-$15.50");
+  });
+
+  it("rounds sub-cent fractions to two decimal places", () => {
+    expect(formatPrice(49.999)).toBe("$50.00");
+  });
 });
