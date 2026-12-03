@@ -14,7 +14,7 @@ export function DesktopAdminSidebar({
   onToggleCollapsed,
 }: DesktopAdminSidebarProps) {
   return (
-    <aside className="relative sticky top-0 hidden h-screen border-r border-neutral-200 bg-white px-4 py-6 md:block">
+    <aside className="sticky top-0 hidden h-screen border-r border-neutral-200 bg-white px-4 py-6 md:block">
       {isCollapsed ? (
         <Link
           href="/admin"
