@@ -1,4 +1,4 @@
-import { formatPrice } from "@/features/admin/lib/format-price";
+import { formatPrice } from "@/shared/lib/format-price";
 import type { Product } from "@/features/products/product.types";
 
 interface AdminProductDetailProps {

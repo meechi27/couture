@@ -44,7 +44,7 @@ describe("AdminProductsList rendering states", () => {
     expect(html).toContain('aria-label="Product list"');
     expect(html).toContain("Tailored Linen Blazer");
     expect(html).toContain("Outerwear");
-    expect(html).toContain("$249.50");
+    expect(html).toContain("249,50\u00a0DA");
     expect(html).toContain('href="/admin/products/test-1"');
     expect(html).toContain("View");
     expect(html).not.toContain("No products found");
@@ -61,7 +61,7 @@ describe("AdminProductDetail rendering", () => {
     expect(html).toContain("Category");
     expect(html).toContain("Outerwear");
     expect(html).toContain("Price");
-    expect(html).toContain("$249.50");
+    expect(html).toContain("249,50\u00a0DA");
   });
 });
 

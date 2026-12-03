@@ -3,6 +3,7 @@ import { findProduct } from "@/features/products/lib/find-product";
 import { mockProducts } from "@/features/products/mock-products";
 import { notFound } from "next/navigation";
 import { DemandForm } from "@/features/demand/ui/demand-form";
+import { formatPrice } from "@/shared/lib/format-price";
 
 interface ProductDetailsProps {
     params: Promise<{ id: string }>;
@@ -60,7 +61,7 @@ export default async function ProductDetails({ params }: ProductDetailsProps) {
                     </div>
 
                     <p className="text-2xl font-semibold text-neutral-900">
-                        ${product.price}
+                        {formatPrice(product.price)}
                     </p>
                 </div>
 

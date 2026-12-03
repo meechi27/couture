@@ -5,6 +5,7 @@ import { filterProducts } from "@/features/products/lib/filter-products";
 import { paginateProducts } from "@/features/products/lib/paginate-products";
 import { buildProductsHref } from "@/features/products/lib/build-products-href";
 import { SearchForm } from "@/features/products/ui/search-form";
+import { formatPrice } from "@/shared/lib/format-price";
 
 export const instant = false;
 
@@ -66,7 +67,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                   <p className="text-sm text-neutral-500">{product.category}</p>
                 </div>
                 <div className="mt-4 flex items-center justify-between">
-                  <p className="font-medium text-neutral-900">${product.price}</p>
+                  <p className="font-medium text-neutral-900">{formatPrice(product.price)}</p>
                   <Link
                     href={`/products/${product.id}`}
                     className="inline-flex items-center justify-center rounded-md bg-neutral-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
