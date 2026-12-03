@@ -1,10 +1,9 @@
 import type { Product } from "@/features/products/product.types";
 
-const limit = 8
+export const PRODUCTS_PAGE_SIZE = 8;
 
-export function paginateProducts(products:Product[],page:number):Product[]{
-    const offset = (page - 1) * limit;
-    
+export function paginateProducts(products: Product[], page: number): Product[] {
+  const offset = (page - 1) * PRODUCTS_PAGE_SIZE;
 
-    return products.slice(offset ,offset + limit );
+  return products.slice(offset, offset + PRODUCTS_PAGE_SIZE);
 }
