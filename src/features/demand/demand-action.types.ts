@@ -1,6 +1,18 @@
-import type { DemandInput } from "@/features/demand/lib/demand-schema";
-import type { DemandFormErrors } from "@/features/demand/demand-form.types";
+import type {
+  DemandFormErrors,
+  DemandFormValues,
+} from "@/features/demand/demand-form.types";
 
-export type DemandActionResult =
-    | { success: true; message: string; data: DemandInput }
-    | { success: false; errors: DemandFormErrors };
+export interface DemandFormActionState {
+  errors: DemandFormErrors;
+  formError: string | null;
+  successMessage: string | null;
+  values: DemandFormValues;
+}
+
+export const INITIAL_DEMAND_FORM_STATE: DemandFormActionState = {
+  errors: {},
+  formError: null,
+  successMessage: null,
+  values: {},
+};

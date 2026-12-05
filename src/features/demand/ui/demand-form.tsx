@@ -67,8 +67,8 @@ export function DemandForm({ productId }: DemandFormProps) {
   }, [successMessage]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    setSuccessMessage(null);
     e.preventDefault();
+    setSuccessMessage(null);
     setErrors({});
 
     const form = e.currentTarget;
