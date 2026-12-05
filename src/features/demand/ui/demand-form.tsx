@@ -1,12 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { DemandFormErrors } from "@/features/demand/demand-form.types";
+import { useActionState, useEffect, useRef, useState } from "react";
+import {
+  INITIAL_DEMAND_FORM_STATE,
+  type DemandFormActionState,
+} from "@/features/demand/demand-action.types";
 import { DEMAND_SIZES } from "@/features/demand/lib/demand-sizes";
+import { extractDemandFormValues } from "@/features/demand/lib/extract-demand-form-values";
 import { DemandField } from "@/features/demand/ui/demand-field";
 import { PhoneInput } from "@/features/demand/ui/phone-input";
 import { SubmitDemandButton } from "@/features/demand/ui/submit-demand-button";
 import { submitDemand } from "@/features/demand/actions/submit-demand";
+
+const UNEXPECTED_SUBMIT_ERROR =
+  "Something went wrong while submitting your demand. Please try again.";
+
+async function submitDemandAction(
+  previousState: DemandFormActionState,
+  formData: FormData,
+): Promise<DemandFormActionState> {
+  try {
+    return await submitDemand(previousState, formData);
+  } catch {
+    return {
+      errors: {},
+      formError: UNEXPECTED_SUBMIT_ERROR,
+      successMessage: null,
+      values: extractDemandFormValues(formData),
+    };
+  }
+}
 
 function getControlClassName(hasError: boolean, isTextarea = false): string {
   return `rounded-md border px-3 py-2 text-sm placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 focus:border-transparent ${
@@ -19,8 +42,17 @@ interface DemandFormProps {
 }
 
 export function DemandForm({ productId }: DemandFormProps) {
-  const [errors, setErrors] = useState<DemandFormErrors>({});
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [actionState, formAction] = useActionState(
+    submitDemandAction,
+    INITIAL_DEMAND_FORM_STATE,
+  );
+  const [dismissedActionState, setDismissedActionState] =
+    useState<DemandFormActionState | null>(null);
+
+  const errors = actionState.errors;
+  const values = actionState.values;
+  const successMessage =
+    actionState !== dismissedActionState ? actionState.successMessage : null;
 
   const formRef = useRef<HTMLFormElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -53,7 +85,7 @@ export function DemandForm({ productId }: DemandFormProps) {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        setSuccessMessage(null);
+        setDismissedActionState(actionState);
       }
     }
 
@@ -64,24 +96,7 @@ export function DemandForm({ productId }: DemandFormProps) {
       document.body.style.overflow = previousOverflow;
       previouslyFocusedRef.current?.focus();
     };
-  }, [successMessage]);
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSuccessMessage(null);
-    setErrors({});
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    const response = await submitDemand(formData);
-    if (!response.success) {
-      setErrors(response.errors);
-    } else {
-      setSuccessMessage(response.message);
-      form.reset();
-    }
-  }
+  }, [successMessage, actionState]);
 
   return (
     <div className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
@@ -91,7 +106,7 @@ export function DemandForm({ productId }: DemandFormProps) {
 
       <form
         ref={formRef}
-        onSubmit={handleSubmit}
+        action={formAction}
         noValidate
         className="flex flex-col gap-5"
       >
@@ -109,6 +124,7 @@ export function DemandForm({ productId }: DemandFormProps) {
             type="text"
             required
             maxLength={50}
+            defaultValue={values.customerName}
             placeholder="Enter your full name"
             aria-invalid={errors.customerName ? true : undefined}
             aria-describedby={
@@ -128,6 +144,7 @@ export function DemandForm({ productId }: DemandFormProps) {
             id="phone"
             name="phone"
             required
+            defaultValue={values.phone}
             hasError={Boolean(errors.phone)}
             describedBy={errors.phone ? "phone-error" : undefined}
           />
@@ -152,6 +169,7 @@ export function DemandForm({ productId }: DemandFormProps) {
                   name="size"
                   value={size}
                   required
+                  defaultChecked={values.size === size}
                   aria-describedby={errors.size ? "size-error" : undefined}
                   className="peer sr-only"
                 />
@@ -178,6 +196,7 @@ export function DemandForm({ productId }: DemandFormProps) {
             name="measurements"
             rows={3}
             maxLength={100}
+            defaultValue={values.measurements}
             placeholder="Bust, waist, hips, length, fabric preferences…"
             aria-invalid={errors.measurements ? true : undefined}
             aria-describedby={
@@ -193,12 +212,19 @@ export function DemandForm({ productId }: DemandFormProps) {
             name="notes"
             rows={2}
             maxLength={100}
+            defaultValue={values.notes}
             placeholder="Anything else we should know…"
             aria-invalid={errors.notes ? true : undefined}
             aria-describedby={errors.notes ? "notes-error" : undefined}
             className={getControlClassName(Boolean(errors.notes), true)}
           />
         </DemandField>
+
+        {actionState.formError && (
+          <p role="alert" className="text-xs text-red-500">
+            {actionState.formError}
+          </p>
+        )}
 
         <SubmitDemandButton />
       </form>
@@ -208,7 +234,7 @@ export function DemandForm({ productId }: DemandFormProps) {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 motion-safe:animate-fade-in"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
-              setSuccessMessage(null);
+              setDismissedActionState(actionState);
             }
           }}
         >
@@ -262,7 +288,7 @@ export function DemandForm({ productId }: DemandFormProps) {
             <button
               ref={closeButtonRef}
               type="button"
-              onClick={() => setSuccessMessage(null)}
+              onClick={() => setDismissedActionState(actionState)}
               className="w-full rounded-md bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
             >
               Close

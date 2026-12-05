@@ -17,7 +17,7 @@
 **Research:** React 19 `useActionState` action signature
 
 ## Step 3
-- [ ] **Title:** Wire `DemandForm` to `useActionState` with client-side error catching
+- [x] **Title:** Wire `DemandForm` to `useActionState` with client-side error catching
 
 **Concept:** Declarative form submission lifecycle and network/transport error handling
 
@@ -26,7 +26,7 @@
 **Research:** React Form Actions (`action` prop vs `onSubmit`)
 
 ## Step 4
-- [ ] **Title:** Render form-level errors and preserve field values on failed submissions
+- [x] **Title:** Render form-level errors and preserve field values on failed submissions
 
 **Concept:** Inline form-level error feedback and preserving uncontrolled input values across failed actions
 

@@ -5,6 +5,7 @@ interface PhoneInputProps {
   id?: string;
   hasError?: boolean;
   required?: boolean;
+  defaultValue?: string;
   describedBy?: string;
 }
 
@@ -13,6 +14,7 @@ export function PhoneInput({
   id = "phone",
   hasError = false,
   required = false,
+  defaultValue,
   describedBy,
 }: PhoneInputProps) {
   const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
@@ -47,6 +49,7 @@ export function PhoneInput({
         type="tel"
         required={required}
         maxLength={10}
+        defaultValue={defaultValue}
         onInput={handleInput}
         placeholder="550 12 34 56"
         aria-invalid={hasError ? true : undefined}
