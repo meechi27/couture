@@ -33,7 +33,7 @@ Judge by real impact, not only by pattern:
 ## Process (run in this order every time)
 
 1. **Confirm the scope.** Ask one question if the user did not specify one of the three scopes.
-2. **Read `my-skills/to-implement/plan.md` and `my-skills/to-implement/steps.md`**, including any Fixes sections (`## Fixes` / `# Fixes`). Always check against the full picture (original plus fixes).
+2. **Read `my-skills/to-implement/plan.md` and `my-skills/to-implement/steps.md`**, including any `AFTER REVIEW` sections (`## AFTER REVIEW` / `# AFTER REVIEW`). Always check against the full picture (original plus fixes).
 3. **Read `references/patterns.md` in full.**
 4. **Read the code in scope** (read-only).
 5. **Inspect:** conformance first (A), then carried-over checks (B), then senior engineer checks (C).

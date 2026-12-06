@@ -33,3 +33,24 @@
 **How to do it:** In `src/features/demand/ui/demand-form.tsx`, render the action state's form-level error message inline below the form fields and above `SubmitDemandButton` using accessible alert semantics and styling consistent with existing field errors. Pass the preserved field values from the action state as default values to each form control (text inputs, phone input, size radio group, and textareas) so user-entered values remain populated after a validation or unexpected submission failure, while resetting cleanly after a successful submission.
 
 **Research:** Uncontrolled form input reset behavior in React 19 Form Actions
+
+# AFTER REVIEW
+**Round 1**
+
+## Step 5
+- [ ] **Title:** Support controlled `value` and `onChange` in `PhoneInput`
+
+**Concept:** Controlled input interface for a reusable form control component
+
+**How to do it:** Update `PhoneInput` in `src/features/demand/ui/phone-input.tsx` to accept controlled `value` and `onChange` props instead of relying on uncontrolled `defaultValue` and direct DOM `input.value` mutation, while keeping the Algerian digit-only sanitization and 9/10-digit max-length enforcement before passing the sanitized value to `onChange`.
+
+**Research:** Controlled vs. uncontrolled React input components
+
+## Step 6
+- [ ] **Title:** Manage controlled field values in `DemandForm` across `useActionState` submissions
+
+**Concept:** Synchronizing controlled form state with `useActionState` outcomes
+
+**How to do it:** In `src/features/demand/ui/demand-form.tsx`, manage the five demand field values (`customerName`, `phone`, `size`, `measurements`, `notes`) as controlled state and bind `value` / `onChange` (and `checked` / `onChange` for the size radio buttons) instead of `defaultValue` and `defaultChecked`. Keep the controlled values intact when validation or unexpected submission fails, and clear them back to empty values when a submission succeeds.
+
+**Research:** React 19 `useActionState` with controlled form inputs
