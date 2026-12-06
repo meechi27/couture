@@ -61,5 +61,8 @@ Technical wording only. No code, no pseudo-code, no step-by-step build order (th
 ### 5. Overriding
 If the idea or plan changes later, **overwrite** the existing plan file with the updated plan. Do not create a second copy or a versioned file. Rewrite the whole file so it reflects the current plan only.
 
+### Fix round
+When the user says something like "plan the fixes from the review", read `my-skills/to-implement/review.md` as the starting idea. The normal interview still runs (skip anything the review and the existing plan already answer). Writing differs: do **not** overwrite. Keep the existing plan unchanged and add the fixes at the end under a `## Fixes` header, each round as `### Round N` (numbered after earlier rounds), holding the problems being fixed, any architecture or technology changes needed, and a research list.
+
 ### 6. Finish
 Tell the user where the file is and stop. Do not suggest what to run next.

@@ -52,5 +52,8 @@ Research items go at the end of the step, as concepts to look up. Do not explain
 ### 5. Overriding
 If the plan or the task changes later, **overwrite** the existing steps file with the updated steps. Do not create a second copy or a versioned file. Rewrite the whole file so it reflects the current plan only. If a step is unchanged and was already ticked `- [x]`, keep it ticked; any new or changed step starts unticked. Tell the user which ticks were kept and which steps changed.
 
+### Fix round
+Split only the latest `### Round N` from the plan's `## Fixes` section, or read `my-skills/to-implement/review.md` directly when the user asks to split findings from a review. Do **not** overwrite: keep every existing step and tick as is, add the fix steps at the end under a `# Fixes` header with a bold `**Round N**` line, continue the step numbering, keep all new steps unticked, and use the same step layout.
+
 ### 6. Finish
 Tell the user where the file is and stop. Do not suggest what to run next.

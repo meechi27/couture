@@ -12,7 +12,7 @@ The user is the one choosing when to run skills. Do your job on the one step, th
 
 ## Inputs
 
-- The step to build, pointed at in the steps `.md` file (for example "build step 4"). Default file is `my-skills/steps.md`.
+- The step to build, pointed at in the steps `.md` file (for example "build step 4"). Default file is `my-skills/to-implement/steps.md`.
 - The **mode** (below). If the user did not say, ask which mode (one question).
 - The project where the code goes.
 

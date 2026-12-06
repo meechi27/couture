@@ -28,12 +28,13 @@ describe("DemandForm", () => {
     }
   });
 
-  it("does not render field errors or success dialog on initial render", () => {
+  it("does not render field errors, form alert, or success dialog on initial render", () => {
     const html = renderToStaticMarkup(
       createElement(DemandForm, { productId: "prod-42" }),
     );
 
     expect(html).not.toContain('role="dialog"');
+    expect(html).not.toContain('role="alert"');
     expect(html).not.toContain('aria-invalid="true"');
     expect(html).not.toContain("-error");
   });
