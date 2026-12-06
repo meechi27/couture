@@ -67,7 +67,7 @@
 **Research:** Structured client-side error logging and PII-safe error serialization
 
 ## Step 8
-- [ ] **Title:** Log unexpected submission failures in `submitDemandAction`
+- [x] **Title:** Log unexpected submission failures in `submitDemandAction`
 
 **Concept:** Error observability at the Server Action client boundary
 
