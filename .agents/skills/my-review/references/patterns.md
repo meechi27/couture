@@ -17,7 +17,7 @@ REVIEW reads this file in full before inspecting code. This list extends and rew
 8. **Style:** departures from the project's existing conventions.
 9. **Comments:** noise that restates the code, or missing where the code cannot explain itself.
 10. **Defensive code:** protection where nothing can fail, or no protection where something can.
-11. **File and class size:** giant files or classes, or mixed responsibilities.
+11. **File and class size:** giant files or classes, or mixed responsibilities. Only flag splitting when it removes real duplication or enables testing—do not suggest splitting single-caller code across files just for line count.
 12. **Dependencies:** anything added that the plan did not call for.
 
 ## C. Senior engineer checks
