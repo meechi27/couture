@@ -12,6 +12,7 @@ import { DemandField } from "@/features/demand/ui/demand-field";
 import { PhoneInput } from "@/features/demand/ui/phone-input";
 import { SubmitDemandButton } from "@/features/demand/ui/submit-demand-button";
 import { submitDemand } from "@/features/demand/actions/submit-demand";
+import { logClientError } from "@/shared/lib/log-client-error";
 
 const UNEXPECTED_SUBMIT_ERROR =
   "Something went wrong while submitting your demand. Please try again.";
@@ -30,7 +31,8 @@ async function submitDemandAction(
 ): Promise<DemandFormActionState> {
   try {
     return await submitDemand(previousState, formData);
-  } catch {
+  } catch (error) {
+    logClientError({ feature: "demand", action: "submitDemand" }, error);
     return {
       errors: {},
       formError: UNEXPECTED_SUBMIT_ERROR,

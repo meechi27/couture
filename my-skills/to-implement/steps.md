@@ -54,3 +54,23 @@
 **How to do it:** In `src/features/demand/ui/demand-form.tsx`, manage the five demand field values (`customerName`, `phone`, `size`, `measurements`, `notes`) as controlled state and bind `value` / `onChange` (and `checked` / `onChange` for the size radio buttons) instead of `defaultValue` and `defaultChecked`. Keep the controlled values intact when validation or unexpected submission fails, and clear them back to empty values when a submission succeeds.
 
 **Research:** React 19 `useActionState` with controlled form inputs
+
+**Round 2**
+
+## Step 7
+- [x] **Title:** Create a shared structured client error-logging helper in `src/shared/lib/`
+
+**Concept:** Centralized structured client-side error logging without PII
+
+**How to do it:** Create `src/shared/lib/log-client-error.ts` exporting a helper that accepts non-PII context metadata (such as feature and action names) and the caught unknown error, normalizes the error into a structured payload (error message/name and context), and logs it via `console.error` as a single hook point for future monitoring.
+
+**Research:** Structured client-side error logging and PII-safe error serialization
+
+## Step 8
+- [ ] **Title:** Log unexpected submission failures in `submitDemandAction`
+
+**Concept:** Error observability at the Server Action client boundary
+
+**How to do it:** Update `submitDemandAction` in `src/features/demand/ui/demand-form.tsx` to bind the caught error in its `catch` block and call the shared client error-logging helper with demand submission context (excluding any user-entered form fields), while continuing to return the generic `formError` and preserved values.
+
+**Research:** Client-side error logging and observability for Next.js Server Actions
