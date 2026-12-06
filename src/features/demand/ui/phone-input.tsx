@@ -1,11 +1,24 @@
 "use client";
 
+const LOCAL_PHONE_MAX_LENGTH = 10;
+const NATIONAL_PHONE_MAX_LENGTH = 9;
+
+function sanitizeAlgerianPhone(rawValue: string): string {
+  const digits = rawValue.replace(/\D/g, "");
+  if (digits.length === 0) return "";
+
+  const maxLength =
+    digits[0] === "0" ? LOCAL_PHONE_MAX_LENGTH : NATIONAL_PHONE_MAX_LENGTH;
+  return digits.slice(0, maxLength);
+}
+
 interface PhoneInputProps {
   name?: string;
   id?: string;
   hasError?: boolean;
   required?: boolean;
-  defaultValue?: string;
+  value: string;
+  onChange: (value: string) => void;
   describedBy?: string;
 }
 
@@ -14,22 +27,13 @@ export function PhoneInput({
   id = "phone",
   hasError = false,
   required = false,
-  defaultValue,
+  value,
+  onChange,
   describedBy,
 }: PhoneInputProps) {
-  const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
-    const input = e.currentTarget;
-    let val = input.value.replace(/\D/g, "");
-
-    if (val.length > 0) {
-      const max = val[0] === "0" ? 10 : 9;
-      if (val.length > max) {
-        val = val.slice(0, max);
-      }
-    }
-
-    input.value = val;
-  };
+  function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+    onChange(sanitizeAlgerianPhone(event.target.value));
+  }
 
   return (
     <div
@@ -48,9 +52,9 @@ export function PhoneInput({
         name={name}
         type="tel"
         required={required}
-        maxLength={10}
-        defaultValue={defaultValue}
-        onInput={handleInput}
+        maxLength={LOCAL_PHONE_MAX_LENGTH}
+        value={value}
+        onChange={handleChange}
         placeholder="550 12 34 56"
         aria-invalid={hasError ? true : undefined}
         aria-describedby={describedBy}

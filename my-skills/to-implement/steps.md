@@ -38,7 +38,7 @@
 **Round 1**
 
 ## Step 5
-- [ ] **Title:** Support controlled `value` and `onChange` in `PhoneInput`
+- [x] **Title:** Support controlled `value` and `onChange` in `PhoneInput`
 
 **Concept:** Controlled input interface for a reusable form control component
 
