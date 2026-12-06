@@ -35,7 +35,7 @@ The user is the one choosing when to run skills. Do your job, then stop. Do not 
    │ 📦 Install <framework>? (<short reason>) — yes / no
    ╰───────────────────────────────────────
    ```
-5. **Read the project.** Look at existing tests, where they live, how they are named and structured, and match them.
+5. **Read the project.** Read `my-skills/map.md` first (its conventions section can point to test locations and the framework, while you still check the real environment yourself), then open only the files you need. The map is a pointer, never the final word—if what you find in the real code disagrees with the map, trust the code. If `my-skills/map.md` is missing or does not match the code, fall back to searching the project yourself and say so in your report (never rebuild the map yourself). Look at existing tests, where they live, how they are named and structured, and match them.
 6. **Write the tests,** following the patterns.
 7. **Check the patterns.** After writing, go through every pattern in `references/patterns.md` against the tests you wrote and fix any violation before running.
 8. **Run the tests.** Run the targeted/new tests and the full project test suite to catch regressions.

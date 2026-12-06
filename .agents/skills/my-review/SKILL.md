@@ -35,7 +35,7 @@ Judge by real impact, not only by pattern:
 1. **Confirm the scope.** Ask one question if the user did not specify one of the three scopes.
 2. **Read `my-skills/to-implement/plan.md` and `my-skills/to-implement/steps.md`**, including any `AFTER REVIEW` sections (`## AFTER REVIEW` / `# AFTER REVIEW`). Always check against the full picture (original plus fixes).
 3. **Read `references/patterns.md` in full.**
-4. **Read the code in scope** (read-only).
+4. **Read the code in scope** (read-only). Read `my-skills/map.md` first to locate the code in scope, then open only the files you need. The map is a pointer, never the final word—if what you find in the real code disagrees with the map, trust the code. If `my-skills/map.md` is missing or does not match the code, fall back to searching the project yourself and note that in your chat notes (never rebuild the map yourself).
 5. **Inspect:** conformance first (A), then carried-over checks (B), then senior engineer checks (C).
 6. **Write `my-skills/to-implement/review.md`**, overwritten on every run. Organize findings **by severity: Blocker, then Important, then Minor.** Each finding has:
    - **Where:** file, function, or step
@@ -56,4 +56,12 @@ Judge by real impact, not only by pattern:
    │ 🧹 Clear contents of plan.md, steps.md & review.md? (yes / no)
    ╰───────────────────────────────────────
    ```
-   Only after an explicit yes, empty the contents of `my-skills/to-implement/plan.md`, `my-skills/to-implement/steps.md`, and `my-skills/to-implement/review.md` (keep the files, remove their contents). If the user says no, leave everything. Then stop.
+   Only after an explicit yes, empty the contents of `my-skills/to-implement/plan.md`, `my-skills/to-implement/steps.md`, and `my-skills/to-implement/review.md` (keep the files, remove their contents—never touch `my-skills/map.md`). If the user says no, leave everything.
+
+   After the clean-up question (only on a clean run—never ask when there are findings, because the code is about to change), also ask whether the user wants to update `my-skills/map.md` using the same styled confirmation block:
+   ```text
+   ╭─ 🗺️ Map Check ────────────────────────
+   │ 🔄 Do you want to update my-skills/map.md? (yes / no)
+   ╰───────────────────────────────────────
+   ```
+   If the user says yes, only remind them to run `MAP` and stop—never run the scan or write `my-skills/map.md` yourself. *(Deliberate, narrow exception chosen by the user to "never suggests another skill": applies only to this one question on a clean run.)* Then stop.

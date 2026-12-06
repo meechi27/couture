@@ -29,7 +29,7 @@ The user decides at invocation.
 1. **Read the step.** Title, concept, how to do it, research. Its "How to do it" is the spec. Do not change the design on your own.
 2. **Flag research.** If the step lists research concepts, mention them so the user can look them up first. Do not explain them unless asked.
 3. **Read the patterns.** Read `references/patterns.md` in full before touching any code.
-4. **Read the project.** Look at existing code, style, conventions, and what can be reused.
+4. **Read the project.** Read `my-skills/map.md` first to find where things are, then open only the files you need. The map is a pointer, never the final word—if what you find in the real code disagrees with the map, trust the code. If `my-skills/map.md` is missing or does not match the code, fall back to searching the project yourself and say so in your report (never rebuild the map yourself). Look at existing code, style, conventions, and what can be reused.
 5. **Implement** according to the mode, staying inside this one step and following the patterns. No need to ask the user for approval before coding.
 6. **Check the patterns.** After coding, go through every pattern in `references/patterns.md` against the code you wrote and fix any violation before reporting.
 7. **Report.** What changed and where, and that the pattern check was done (name anything you fixed or could not avoid).
