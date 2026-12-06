@@ -6,6 +6,7 @@ import {
   type DemandFormActionState,
 } from "@/features/demand/demand-action.types";
 import { DEMAND_SIZES } from "@/features/demand/lib/demand-sizes";
+import type { DemandFormField } from "@/features/demand/lib/demand-schema";
 import { extractDemandFormValues } from "@/features/demand/lib/extract-demand-form-values";
 import { DemandField } from "@/features/demand/ui/demand-field";
 import { PhoneInput } from "@/features/demand/ui/phone-input";
@@ -14,6 +15,14 @@ import { submitDemand } from "@/features/demand/actions/submit-demand";
 
 const UNEXPECTED_SUBMIT_ERROR =
   "Something went wrong while submitting your demand. Please try again.";
+
+const EMPTY_DEMAND_FORM_VALUES: Record<DemandFormField, string> = {
+  customerName: "",
+  phone: "",
+  size: "",
+  measurements: "",
+  notes: "",
+};
 
 async function submitDemandAction(
   previousState: DemandFormActionState,
@@ -42,17 +51,30 @@ interface DemandFormProps {
 }
 
 export function DemandForm({ productId }: DemandFormProps) {
+  const [fieldValues, setFieldValues] = useState(EMPTY_DEMAND_FORM_VALUES);
   const [actionState, formAction] = useActionState(
-    submitDemandAction,
+    async (
+      previousState: DemandFormActionState,
+      formData: FormData,
+    ): Promise<DemandFormActionState> => {
+      const nextState = await submitDemandAction(previousState, formData);
+      if (nextState.successMessage) {
+        setFieldValues(EMPTY_DEMAND_FORM_VALUES);
+      }
+      return nextState;
+    },
     INITIAL_DEMAND_FORM_STATE,
   );
   const [dismissedActionState, setDismissedActionState] =
     useState<DemandFormActionState | null>(null);
 
   const errors = actionState.errors;
-  const values = actionState.values;
   const successMessage =
     actionState !== dismissedActionState ? actionState.successMessage : null;
+
+  function updateField(field: DemandFormField, value: string) {
+    setFieldValues((previous) => ({ ...previous, [field]: value }));
+  }
 
   const formRef = useRef<HTMLFormElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -124,7 +146,8 @@ export function DemandForm({ productId }: DemandFormProps) {
             type="text"
             required
             maxLength={50}
-            defaultValue={values.customerName}
+            value={fieldValues.customerName}
+            onChange={(event) => updateField("customerName", event.target.value)}
             placeholder="Enter your full name"
             aria-invalid={errors.customerName ? true : undefined}
             aria-describedby={
@@ -144,7 +167,8 @@ export function DemandForm({ productId }: DemandFormProps) {
             id="phone"
             name="phone"
             required
-            defaultValue={values.phone}
+            value={fieldValues.phone}
+            onChange={(phoneValue) => updateField("phone", phoneValue)}
             hasError={Boolean(errors.phone)}
             describedBy={errors.phone ? "phone-error" : undefined}
           />
@@ -169,7 +193,8 @@ export function DemandForm({ productId }: DemandFormProps) {
                   name="size"
                   value={size}
                   required
-                  defaultChecked={values.size === size}
+                  checked={fieldValues.size === size}
+                  onChange={(event) => updateField("size", event.target.value)}
                   aria-describedby={errors.size ? "size-error" : undefined}
                   className="peer sr-only"
                 />
@@ -196,7 +221,8 @@ export function DemandForm({ productId }: DemandFormProps) {
             name="measurements"
             rows={3}
             maxLength={100}
-            defaultValue={values.measurements}
+            value={fieldValues.measurements}
+            onChange={(event) => updateField("measurements", event.target.value)}
             placeholder="Bust, waist, hips, length, fabric preferences…"
             aria-invalid={errors.measurements ? true : undefined}
             aria-describedby={
@@ -212,7 +238,8 @@ export function DemandForm({ productId }: DemandFormProps) {
             name="notes"
             rows={2}
             maxLength={100}
-            defaultValue={values.notes}
+            value={fieldValues.notes}
+            onChange={(event) => updateField("notes", event.target.value)}
             placeholder="Anything else we should know…"
             aria-invalid={errors.notes ? true : undefined}
             aria-describedby={errors.notes ? "notes-error" : undefined}

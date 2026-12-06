@@ -47,7 +47,7 @@
 **Research:** Controlled vs. uncontrolled React input components
 
 ## Step 6
-- [ ] **Title:** Manage controlled field values in `DemandForm` across `useActionState` submissions
+- [x] **Title:** Manage controlled field values in `DemandForm` across `useActionState` submissions
 
 **Concept:** Synchronizing controlled form state with `useActionState` outcomes
 
