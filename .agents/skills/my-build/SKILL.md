@@ -33,7 +33,13 @@ The user decides at invocation.
 5. **Implement** according to the mode, staying inside this one step and following the patterns. No need to ask the user for approval before coding.
 6. **Check the patterns.** After coding, go through every pattern in `references/patterns.md` against the code you wrote and fix any violation before reporting.
 7. **Report.** What changed and where, and that the pattern check was done (name anything you fixed or could not avoid).
-8. **Wait for the user to confirm the step is finished.** Never tick on your own judgment. After confirmation, change that step's checkbox from `- [ ]` to `- [x]` and change nothing else in the file. Then stop.
+8. **Wait for the user to confirm the step is finished.** Never tick on your own judgment. Format the confirmation prompt so it stands out cleanly with minimal symbol art and emojis, for example:
+   ```text
+   ╭─ ✅ Step N Ready ─────────────────────
+   │ Confirm this step is done so I can tick [x]
+   ╰───────────────────────────────────────
+   ```
+   After confirmation, change that step's checkbox from `- [ ]` to `- [x]` and change nothing else in the file. Then stop.
 
 If the user says the step is not finished or reports a problem, keep working on the same step and leave the box unticked.
 

@@ -29,7 +29,12 @@ The user is the one choosing when to run skills. Do your job, then stop. Do not 
 1. **Read the target.** For a step, read its spec in the steps file and the code it built. For a named target, read the code.
 2. **Confirm the test type.** Unit or integration, as above.
 3. **Read the patterns.** Read `references/patterns.md` in full before writing any test.
-4. **Find the framework and environment.** Use the project's existing test framework and check what environment it runs in (for example Node-only vs `jsdom`/Testing Library) so you know what can be tested natively. If there is no test framework, suggest the best one for this case with a short reason, and wait for the user's decision before adding anything.
+4. **Find the framework and environment.** Use the project's existing test framework and check what environment it runs in (for example Node-only vs `jsdom`/Testing Library) so you know what can be tested natively. If there is no test framework, suggest the best one for this case with a short reason, and wait for the user's decision before adding anything using a minimal, visually clear confirmation block with symbol art and emojis:
+   ```text
+   ╭─ 🧪 Test Framework Needed ────────────
+   │ 📦 Install <framework>? (<short reason>) — yes / no
+   ╰───────────────────────────────────────
+   ```
 5. **Read the project.** Look at existing tests, where they live, how they are named and structured, and match them.
 6. **Write the tests,** following the patterns.
 7. **Check the patterns.** After writing, go through every pattern in `references/patterns.md` against the tests you wrote and fix any violation before running.

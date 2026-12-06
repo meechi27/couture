@@ -50,4 +50,10 @@ Judge by real impact, not only by pattern:
    - what REVIEW could not check or had to assume
    - the scope reviewed
    - where to start if severity order alone does not make it obvious
-8. **If nothing is found:** say so, then **ask the user to confirm** before clearing anything. Only after an explicit yes, empty the contents of `my-skills/to-implement/plan.md`, `my-skills/to-implement/steps.md`, and `my-skills/to-implement/review.md` (keep the files, remove their contents). If the user says no, leave everything. Then stop.
+8. **If nothing is found:** say so, then **ask the user to confirm** before clearing anything. Format the confirmation prompt so it stands out cleanly with minimal symbol art and emojis, for example:
+   ```text
+   ╭─ ✨ Review Clean ─────────────────────
+   │ 🧹 Clear contents of plan.md, steps.md & review.md? (yes / no)
+   ╰───────────────────────────────────────
+   ```
+   Only after an explicit yes, empty the contents of `my-skills/to-implement/plan.md`, `my-skills/to-implement/steps.md`, and `my-skills/to-implement/review.md` (keep the files, remove their contents). If the user says no, leave everything. Then stop.
