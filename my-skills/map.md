@@ -30,7 +30,7 @@
 ### Specs, Skills, and Tooling
 - `spec/SPEC-front-end-scaffold.md` — Proposed specification for an additive static HTML/CSS/JS prototype under `front-end/` (not yet implemented).
 - `.agents/skills/` — Active agent skill definitions (`my-map`, `my-plan`, `my-split`, `my-build`, `my-test`, `my-review`) and their reference pattern docs.
-- `.opencode/commands/` — Slash command definitions (`my-build.md`, `my-plan.md`, `my-split.md`).
+- `.opencode/commands/` — Slash command definitions (`my-build.md`, `my-map.md`, `my-plan.md`, `my-review.md`, `my-split.md`, `my-test.md`).
 - `my-skills/` — Packaged `.skill` archives and `to-implement/` workspace files (`plan.md`, `steps.md`, `review.md`).
 - `.freebuff/` — `unclear` (contains `project-id` and `.gitignore`, likely local tooling metadata).
 
