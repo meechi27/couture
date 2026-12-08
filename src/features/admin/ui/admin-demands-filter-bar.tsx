@@ -1,0 +1,62 @@
+import {
+  ADMIN_DEMAND_STATUSES,
+  type AdminDemandStatus,
+} from "@/features/admin/admin-demand.types";
+
+type AdminDemandStatusFilter = "all" | AdminDemandStatus;
+
+const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
+  "all",
+  ...ADMIN_DEMAND_STATUSES,
+];
+
+const DEMAND_STATUS_FILTER_LABELS: Record<AdminDemandStatusFilter, string> = {
+  all: "All",
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+  completed: "Completed",
+};
+
+export function AdminDemandsFilterBar() {
+  return (
+    <section
+      aria-label="Demand filters"
+      className="rounded-lg border border-neutral-200 bg-white p-4 shadow-sm"
+    >
+      <div className="grid gap-4 md:grid-cols-[minmax(16rem,1fr)_auto] md:items-end">
+        <div>
+          <label
+            htmlFor="admin-demand-search"
+            className="block text-sm font-medium text-neutral-700"
+          >
+            Search demands
+          </label>
+          <input
+            id="admin-demand-search"
+            type="search"
+            placeholder="Customer, product, or phone"
+            className="mt-1 min-h-10 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+          />
+        </div>
+
+        <fieldset className="min-w-0">
+          <legend className="text-sm font-medium text-neutral-700">
+            Status
+          </legend>
+          <div className="mt-1 flex flex-wrap gap-2">
+            {DEMAND_STATUS_FILTERS.map((status) => (
+              <button
+                key={status}
+                type="button"
+                className="min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+              >
+                {DEMAND_STATUS_FILTER_LABELS[status]}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+    </section>
+  );
+}

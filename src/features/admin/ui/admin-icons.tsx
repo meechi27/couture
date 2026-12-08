@@ -27,6 +27,14 @@ export function AdminIcon({ name }: { name: AdminIconName }) {
           <path d="M12 12v9" />
         </svg>
       );
+    case "clipboard":
+      return (
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5 shrink-0">
+          <rect x="8" y="2" width="8" height="4" rx="1" />
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+      );
     default: {
       const exhaustiveCheck: never = name;
       throw new Error(`Unknown admin icon: ${exhaustiveCheck}`);

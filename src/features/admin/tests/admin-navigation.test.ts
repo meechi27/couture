@@ -1,9 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { isAdminNavigationItemActive } from "@/features/admin/admin-navigation";
+import {
+  adminNavigationItems,
+  isAdminNavigationItemActive,
+} from "@/features/admin/admin-navigation";
 
 const overviewHref = "/admin";
 const productsHref = "/admin/products";
 const storeHref = "/products";
+
+describe("adminNavigationItems", () => {
+  it("registers the Demands route with its label and icon", () => {
+    expect(adminNavigationItems).toContainEqual({
+      label: "Demands",
+      href: "/admin/demands",
+      icon: "clipboard",
+    });
+  });
+});
 
 describe("isAdminNavigationItemActive", () => {
   it("activates only Overview on exact /admin", () => {
@@ -43,7 +56,9 @@ describe("isAdminNavigationItemActive", () => {
     expect(isAdminNavigationItemActive("/products", overviewHref)).toBe(false);
     expect(isAdminNavigationItemActive("/products", productsHref)).toBe(false);
     expect(isAdminNavigationItemActive("/products", storeHref)).toBe(true);
-    expect(isAdminNavigationItemActive("/products/shoes", storeHref)).toBe(true);
+    expect(isAdminNavigationItemActive("/products/shoes", storeHref)).toBe(
+      true,
+    );
   });
 
   it("does not activate on prefix-matching paths that lack segment boundaries", () => {

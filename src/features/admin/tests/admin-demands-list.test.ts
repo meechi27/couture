@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import type {
+  AdminDemand,
+  AdminDemandStatus,
+} from "@/features/admin/admin-demand.types";
+import {
+  AdminDemandsList,
+  formatDemandTimestamp,
+  isAdminDemandsListEmpty,
+} from "@/features/admin/ui/admin-demands-list";
+
+const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
+
+const DEMAND_STATUS_LABELS: Record<AdminDemandStatus, string> = {
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+  completed: "Completed",
+};
+
+const sampleDemand: AdminDemand = {
+  id: "d-test-1",
+  customerName: "Amira Benali",
+  phone: "0551234567",
+  productId: "1",
+  productName: "Classic Shirt 1",
+  size: "M",
+  measurements: "Chest 92cm, Waist 74cm",
+  notes: "Prefer breathable cotton lining.",
+  status: "pending",
+  createdAt: "2026-12-07T14:20:00Z",
+};
+
+describe("isAdminDemandsListEmpty", () => {
+  it("evaluates true when the demand list is empty", () => {
+    expect(isAdminDemandsListEmpty([])).toBe(true);
+  });
+
+  it("evaluates false when the demand list contains items", () => {
+    expect(isAdminDemandsListEmpty([sampleDemand])).toBe(false);
+  });
+});
+
+describe("formatDemandTimestamp", () => {
+  it("formats the created timestamp in UTC", () => {
+    expect(formatDemandTimestamp("2026-12-07T14:20:00Z")).toBe(
+      DEMAND_TIMESTAMP_TEXT,
+    );
+  });
+});
+
+describe("AdminDemandsList rendering states", () => {
+  it("renders the empty state placeholder when no demands exist", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDemandsList, {
+        demands: [],
+        onViewDemand: () => undefined,
+      }),
+    );
+
+    expect(html).toContain("No demands found");
+    expect(html).toContain(
+      "Demands will appear here once customers submit them.",
+    );
+    expect(html).not.toContain('aria-label="Demand list"');
+  });
+
+  it("renders demand rows with customer, product, status, timestamp, and actions", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDemandsList, {
+        demands: [sampleDemand],
+        onViewDemand: () => undefined,
+      }),
+    );
+
+    expect(html).toContain('aria-label="Demand list"');
+    expect(html).toContain("Amira Benali");
+    expect(html).toContain("0551234567");
+    expect(html).toContain("Classic Shirt 1");
+    expect(html).toContain(">M<");
+    expect(html).toContain(">Pending<");
+    expect(html).toContain(DEMAND_TIMESTAMP_TEXT);
+    expect(html).toContain(">View<");
+    expect(html).toContain(">Approve<");
+    expect(html).toContain(">Reject<");
+    expect(html).toContain(">Complete<");
+    expect(html).toContain(">Delete<");
+    expect(html).not.toContain("No demands found");
+  });
+
+  it("renders the correct label for each demand status", () => {
+    for (const status of Object.keys(
+      DEMAND_STATUS_LABELS,
+    ) as AdminDemandStatus[]) {
+      const html = renderToStaticMarkup(
+        createElement(AdminDemandsList, {
+          demands: [{ ...sampleDemand, status }],
+          onViewDemand: () => undefined,
+        }),
+      );
+
+      expect(html).toContain(`>${DEMAND_STATUS_LABELS[status]}<`);
+    }
+  });
+});
