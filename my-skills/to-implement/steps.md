@@ -1,5 +1,4 @@
-# Steps: Admin Demands UI (`/admin/demands`)
-
+# w
 ## Step 1
 - [x] **Title:** Define the admin demand data contract and status types
 
@@ -95,7 +94,7 @@
 **Research:** Enum display metadata, single source of truth for labels.
 
 ## Step 11
-- [ ] **Title:** Name and document the timestamp locale and time zone
+- [x] **Title:** Name and document the timestamp locale and time zone
 
 **Concept:** Explicit formatting configuration for demand timestamps.
 
