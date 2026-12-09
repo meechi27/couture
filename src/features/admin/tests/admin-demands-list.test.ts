@@ -7,9 +7,9 @@ import type {
 } from "@/features/admin/admin-demand.types";
 import {
   AdminDemandsList,
-  formatDemandTimestamp,
   isAdminDemandsListEmpty,
 } from "@/features/admin/ui/admin-demands-list";
+import { formatDemandTimestamp } from "@/features/admin/ui/admin-demand-ui";
 
 const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
 

@@ -8,7 +8,7 @@ import {
   DemandActionButton,
   DemandStatusBadge,
   formatDemandTimestamp,
-} from "@/features/admin/ui/admin-demands-list";
+} from "@/features/admin/ui/admin-demand-ui";
 
 interface AdminDemandDetailModalProps {
   demand: AdminDemand | null;

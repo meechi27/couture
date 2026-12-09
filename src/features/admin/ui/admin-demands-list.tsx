@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
-import type {
-  AdminDemand,
-  AdminDemandStatus,
-} from "@/features/admin/admin-demand.types";
+import type { AdminDemand } from "@/features/admin/admin-demand.types";
+import {
+  DEMAND_ACTION_NOOP,
+  DemandActionButton,
+  DemandStatusBadge,
+  formatDemandTimestamp,
+} from "@/features/admin/ui/admin-demand-ui";
 
 interface AdminDemandsListProps {
   demands: readonly AdminDemand[];
@@ -12,33 +15,10 @@ interface AdminDemandsListProps {
 const DEMAND_LIST_GRID_CLASSES =
   "xl:grid-cols-[minmax(11rem,1.4fr)_minmax(11rem,1.4fr)_7rem_10rem_minmax(13rem,auto)]";
 
-const DEMAND_STATUS_BADGE_CLASSES: Record<AdminDemandStatus, string> = {
-  pending: "border-amber-200 bg-amber-50 text-amber-700",
-  approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  rejected: "border-rose-200 bg-rose-50 text-rose-700",
-  completed: "border-neutral-200 bg-neutral-100 text-neutral-700",
-};
-
-const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "medium",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
-
-export const DEMAND_ACTION_NOOP = () => undefined;
-
 export function isAdminDemandsListEmpty(
   demands: readonly AdminDemand[],
 ): boolean {
   return demands.length === 0;
-}
-
-function formatDemandStatusLabel(status: AdminDemandStatus): string {
-  return status.charAt(0).toUpperCase() + status.slice(1);
-}
-
-export function formatDemandTimestamp(createdAt: string): string {
-  return DEMAND_TIMESTAMP_FORMATTER.format(new Date(createdAt));
 }
 
 function DemandField({
@@ -55,34 +35,6 @@ function DemandField({
         {children}
       </div>
     </div>
-  );
-}
-
-export function DemandStatusBadge({ status }: { status: AdminDemandStatus }) {
-  return (
-    <span
-      className={`inline-flex min-h-7 items-center rounded-full border px-2.5 text-xs font-medium ${DEMAND_STATUS_BADGE_CLASSES[status]}`}
-    >
-      {formatDemandStatusLabel(status)}
-    </span>
-  );
-}
-
-export function DemandActionButton({
-  label,
-  onClick,
-}: {
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="inline-flex min-h-9 items-center justify-center rounded-md border border-neutral-300 px-3 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
-    >
-      {label}
-    </button>
   );
 }
 

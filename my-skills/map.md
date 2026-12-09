@@ -1,62 +1,73 @@
 # Project Map
 
-**Scan date:** 2026-12-08  
-**Skipped:** `.gitignore` entries (including `node_modules/`, `.next/`, `out/`, `dist/`, `coverage/`, `*.tsbuildinfo`, logs, and env files), `.git/`, lockfiles (`package-lock.json`), Next.js generated types (`next-env.d.ts`), and `my-skills/_backup/` historical skill archives.
+**Scan date:** 2026-12-09
+**Skipped:** `.gitignore` entries (including `node_modules/`, `.next/`, `out/`, `dist/`, `coverage/`, `*.tsbuildinfo`, logs, and env files), `.git/`, lockfiles (`package-lock.json`), generated `next-env.d.ts`, binary `.skill` archives, and the historical `my-skills/_backup/` archive tree.
 
 ## Overview
 
-**couture** is a Next.js 16 (App Router) e-commerce storefront and admin prototype built with React 19, TypeScript, Tailwind CSS v4, Zod validation, and Vitest for testing. It currently uses in-memory mock product data rather than a database or authentication backend.
+**couture** is a Next.js 16 (App Router) e-commerce storefront and admin panel prototype built with React 19, TypeScript (strict), Tailwind CSS v4, Zod validation, and Vitest. Data is in-memory mock data: no database, authentication, or authorization layer exists. The public flow lets a visitor browse products, search/paginate the catalog, open a product, and submit a custom demand through a server action. The admin flow lists products and customer demands, with a UI-only demands screen rendered from mock records, visual-only filter controls, and an inline demand detail modal.
 
 ## Structure
 
 ### Root Configuration
 - `package.json` — Project metadata, dependencies, and npm scripts (`dev`, `build`, `start`, `lint`, `format`, `format:check`, `test`).
-- `next.config.ts` — Next.js framework configuration.
-- `tsconfig.json` — Strict TypeScript configuration with the `@/*` path alias mapped to `./src/*`.
-- `vitest.config.ts` — Vitest test runner configuration with the `@` alias mapped to `./src`.
-- `eslint.config.mjs` — ESLint v9 flat configuration for Next.js and Prettier compatibility.
-- `.prettierrc` / `.prettierignore` — Prettier formatting rules and exclusions.
+- `next.config.ts` — Next.js config enabling cache components, partial prefetching, an experimental agent-upgrade flag, and the Tailwind Turbopack CSS rule.
+- `tsconfig.json` — Strict TypeScript config with the `@/*` path alias mapped to `./src/*`.
+- `vitest.config.ts` — Vitest config with the `@` alias mapped to `./src`; runs in the default Node environment (no DOM environment configured).
+- `eslint.config.mjs` — ESLint v9 flat config layering Next.js core-web-vitals, Next.js TypeScript, and Prettier compatibility.
+- `.prettierrc` / `.prettierignore` — Prettier rules (double quotes, semicolons, 2-space, LF) and exclusions.
 - `.editorconfig` / `.gitattributes` / `.gitignore` — Editor, Git line-ending, and ignore settings.
 
-### Application Source (`src/`)
-- `src/app/` — Next.js App Router pages, layouts, not-found handlers, and global Tailwind styles (`globals.css`).
-- `src/app/admin/` — Admin dashboard and product management routes.
-- `src/app/products/` — Public product catalog and product detail routes.
-- `src/features/admin/` — Admin feature: navigation definitions, icons, sidebar providers (desktop and mobile), page header, product list/detail views, and unit tests.
-- `src/features/demand/` — Customer demand/order request feature: server action (`submit-demand.ts`), Zod schema, form/action types, value extraction, phone/field/submit UI components, and unit tests.
-- `src/features/products/` — Products feature: mock product catalog (`mock-products.ts`), product types, filtering/pagination/lookup/href utilities, search form UI, and unit tests.
-- `src/shared/` — Cross-feature utilities (`format-price.ts` for DZD formatting, `log-client-error.ts`) and shared tests.
+### Specs
+- `spec/SPEC-front-end-scaffold.md` — Proposed, unapproved spec for an additive dependency-free static prototype under `front-end/`; nothing from it exists in the repo yet.
 
-### Specs, Skills, and Tooling
-- `spec/SPEC-front-end-scaffold.md` — Proposed specification for an additive static HTML/CSS/JS prototype under `front-end/` (not yet implemented).
-- `.agents/skills/` — Active agent skill definitions (`my-map`, `my-plan`, `my-split`, `my-build`, `my-test`, `my-review`) and their reference pattern docs.
-- `.opencode/commands/` — Slash command definitions (`my-build.md`, `my-map.md`, `my-plan.md`, `my-review.md`, `my-split.md`, `my-test.md`).
-- `my-skills/` — Packaged `.skill` archives and `to-implement/` workspace files (`plan.md`, `steps.md`, `review.md`).
-- `.freebuff/` — `unclear` (contains `project-id` and `.gitignore`, likely local tooling metadata).
+### Application Source (`src/`)
+- `src/app/` — Next.js App Router pages, layouts, and global Tailwind stylesheet (`globals.css`, which also defines the fade-in animation).
+- `src/app/admin/` — Admin shell layout and routes for the overview, product management, and demand management screens.
+- `src/app/products/` — Public product catalog listing and product detail routes.
+- `src/features/admin/` — Admin feature: navigation definitions, SVG icon set, sidebar shell (desktop, mobile drawer, provider), page header, product list/detail views, the demands UI (filter bar, list, detail modal, view container), the admin demand contract and mock demands, and unit tests.
+- `src/features/demand/` — Customer demand feature: Zod schema, size definitions, form value extraction, server action, action/form types, form field/phone/submit UI, and unit tests.
+- `src/features/products/` — Products feature: product type, mock catalog, filtering/pagination/lookup/href utilities, search form UI, and unit tests.
+- `src/shared/` — Cross-feature helpers (DZD price formatting, client error logging) and their tests.
+
+### Skills and Tooling
+- `.agents/skills/` — Active agent skills: `my-map`, `my-plan`, `my-split`, `my-build`, `my-test`, `my-review`; `my-build`, `my-test`, and `my-review` also carry reference pattern docs under `references/`.
+- `.opencode/commands/` — Slash-command wrappers for each skill (`my-build`, `my-map`, `my-plan`, `my-review`, `my-split`, `my-test`).
+- `my-skills/` — Packaged skill archives, the generated `map.md`, and the `to-implement/` workspace files (`plan.md`, `steps.md`, `review.md`).
+- `.freebuff/` — Freebuff Desktop local metadata: a project identifier used to locate chat history; marked internal by its own ignore file.
 
 ## Entry Points
 
-- **App root:** `src/app/layout.tsx` (root HTML/font layout) and `src/app/page.tsx` (redirects immediately to `/products`).
-- **Main routes:**
-  - `/products` (`src/app/products/page.tsx`) — Public product listing and search.
-  - `/products/[id]` (`src/app/products/[id]/page.tsx`) — Product detail and demand submission.
-  - `/admin` (`src/app/admin/page.tsx`, wrapped by `src/app/admin/layout.tsx`) — Admin landing view.
+- **App root:** `src/app/layout.tsx` (root HTML, fonts, metadata) and `src/app/page.tsx` (redirects to `/products`).
+- **Public routes:**
+  - `/products` (`src/app/products/page.tsx`) — Searchable, paginated product listing.
+  - `/products/[id]` (`src/app/products/[id]/page.tsx`) — Product detail with the demand submission form and static params per mock product.
+- **Admin routes:**
+  - `/admin` (`src/app/admin/page.tsx`, with shell in `src/app/admin/layout.tsx`) — Admin landing view.
   - `/admin/products` (`src/app/admin/products/page.tsx`) — Admin product list.
-  - `/admin/products/[id]` (`src/app/admin/products/[id]/page.tsx` and `not-found.tsx`) — Admin product detail.
+  - `/admin/products/[id]` (`src/app/admin/products/[id]/page.tsx` plus `not-found.tsx`) — Admin product detail.
+  - `/admin/demands` (`src/app/admin/demands/page.tsx`) — Admin demands screen fed by mock demands.
 - **Main commands:** `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run format`, `npm run format:check`, `npm test`.
 
 ## Where Things Live
 
-- **Data & Mock Storage:** `src/features/products/mock-products.ts` (no database layer is present).
-- **Authentication:** Not present in the repository.
-- **Validation & Server Actions:** `src/features/demand/lib/demand-schema.ts` and `src/features/demand/actions/submit-demand.ts`.
-- **Shared Formatting & Logging:** `src/shared/lib/format-price.ts` and `src/shared/lib/log-client-error.ts`.
-- **Styling:** `src/app/globals.css` (Tailwind CSS v4).
-- **Config:** Root configuration files (`next.config.ts`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.mjs`, `.prettierrc`).
+- **Mock data:** `src/features/products/mock-products.ts` (shared product catalog) and `src/features/admin/mock-demands.ts` (admin demand records).
+- **Validation and server actions:** `src/features/demand/lib/demand-schema.ts` and `src/features/demand/actions/submit-demand.ts`.
+- **Domain definitions:** demand sizes and size type in `src/features/demand/lib/demand-sizes.ts`; admin demand statuses and record contract in `src/features/admin/admin-demand.types.ts`.
+- **Navigation and icons:** `src/features/admin/admin-navigation.ts` and the icon set in `src/features/admin/ui/admin-icons.tsx`.
+- **Formatting and logging:** `src/shared/lib/format-price.ts` and `src/shared/lib/log-client-error.ts`.
+- **Styling:** `src/app/globals.css` (Tailwind v4 theme and tokens); component styling is inline Tailwind utility classes.
+- **Database / persistence:** none; all data is static mock data at module scope.
+- **Authentication / authorization:** none.
+- **Configuration:** root `next.config.ts`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.mjs`, `.prettierrc`.
+- **Skill workspace:** planning and review artifacts live in `my-skills/to-implement/`; the project map lives at `my-skills/map.md`.
 
 ## Conventions Found
 
-- **Feature-driven structure:** Code under `src/features/` is organized by domain (`admin`, `demand`, `products`), each containing its own `ui/`, `lib/`, `tests/`, and type files; cross-cutting helpers live in `src/shared/`.
-- **Naming:** Kebab-case filenames across features, components, utilities, and routes (e.g., `admin-products-list.tsx`, `filter-products.ts`, `submit-demand.test.ts`).
+- **Feature-driven structure:** code under `src/features/` is grouped by domain (`admin`, `demand`, `products`), each with its own `ui/`, `lib/`, optional `actions/`, type files, and `tests/`; cross-cutting code lives in `src/shared/`.
+- **Naming:** kebab-case filenames everywhere (components, utilities, routes); components are PascalCase exports; functions and variables camelCase; module constants are SCREAMING_SNAKE_CASE; types/interfaces PascalCase.
 - **Path aliases:** `@/*` resolves to `src/*` in both TypeScript and Vitest.
-- **Testing:** Vitest (`*.test.ts`), primarily located in `tests/` subfolders inside each feature and `src/shared/tests/` (with one co-located test at `src/features/products/lib/find-product.test.ts`).
+- **Server/client boundary:** route pages and most components are Server Components; `"use client"` appears only where state, effects, or event handlers are required.
+- **Testing:** Vitest (`*.test.ts`), mostly in per-feature `tests/` folders, with one co-located test beside its module in the products lib; component tests use server-side static rendering, and behavior-heavy logic (such as drawer keyboard handling) is extracted into plain handlers for direct testing; no DOM test environment or testing library is installed.
+- **Styling:** Tailwind utility classes inline; the admin uses a neutral gray palette with white cards and rounded borders; public pages use similar but independently written utility styles.
+- **Locale conventions:** UI copy is English; prices format as Algerian Dinar via `fr-DZ`; the demand form validates Algerian phone formats.
