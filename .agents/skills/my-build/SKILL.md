@@ -39,7 +39,7 @@ The user decides at invocation.
    │ Confirm this step is done so I can tick [x]?
    ╰───────────────────────────────────────
    ```
-   After confirmation, change that step's checkbox from `- [ ]` to `- [x]` and change nothing else in the file. Then stop.
+   After confirmation, change that step's checkbox from `- [ ]` to `- [x]` and change nothing else in the file. On every tick, also give the user one short commit name for that step. Show it as a single inline code span, in plain lowercase words with no trailing period. Then stop.
 
 If the user says the step is not finished or reports a problem, keep working on the same step and leave the box unticked.
 

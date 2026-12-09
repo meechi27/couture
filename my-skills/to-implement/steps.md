@@ -112,7 +112,7 @@
 **Research:** Date parsing failure modes, detecting an invalid timestamp value.
 
 ## Step 13
-- [ ] **Title:** Treat empty optional demand values as not provided
+- [x] **Title:** Treat empty optional demand values as not provided
 
 **Concept:** Display normalization for optional demand strings.
 

@@ -8,6 +8,7 @@ import {
   DemandActionButton,
   DemandStatusBadge,
   formatDemandTimestamp,
+  formatOptionalDemandFieldValue,
 } from "@/features/admin/ui/admin-demand-ui";
 
 interface AdminDemandDetailModalProps {
@@ -16,7 +17,6 @@ interface AdminDemandDetailModalProps {
 }
 
 const DEMAND_DETAIL_MODAL_TITLE_ID = "admin-demand-detail-title";
-const DEMAND_FIELD_EMPTY_VALUE = "Not provided";
 
 function DemandDetailField({
   label,
@@ -124,10 +124,10 @@ export function AdminDemandDetailModal({
           </DemandDetailField>
           <DemandDetailField label="Size">{demand.size}</DemandDetailField>
           <DemandDetailField label="Measurements">
-            {demand.measurements ?? DEMAND_FIELD_EMPTY_VALUE}
+            {formatOptionalDemandFieldValue(demand.measurements)}
           </DemandDetailField>
           <DemandDetailField label="Notes">
-            {demand.notes ?? DEMAND_FIELD_EMPTY_VALUE}
+            {formatOptionalDemandFieldValue(demand.notes)}
           </DemandDetailField>
           <DemandDetailField label="Status">
             <DemandStatusBadge status={demand.status} />

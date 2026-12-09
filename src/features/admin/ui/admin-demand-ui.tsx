@@ -30,7 +30,18 @@ const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat(
 
 export const DEMAND_ACTION_NOOP = () => undefined;
 
+const DEMAND_FIELD_EMPTY_VALUE = "Not provided";
 const DEMAND_TIMESTAMP_FALLBACK_VALUE = "Invalid date";
+
+export function formatOptionalDemandFieldValue(
+  value: string | undefined,
+): string {
+  if (value && value.trim().length > 0) {
+    return value;
+  }
+
+  return DEMAND_FIELD_EMPTY_VALUE;
+}
 
 export function formatDemandTimestamp(createdAt: string): string {
   const parsedDate = new Date(createdAt);

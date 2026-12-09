@@ -9,10 +9,14 @@ import {
   AdminDemandsList,
   isAdminDemandsListEmpty,
 } from "@/features/admin/ui/admin-demands-list";
-import { formatDemandTimestamp } from "@/features/admin/ui/admin-demand-ui";
+import {
+  formatDemandTimestamp,
+  formatOptionalDemandFieldValue,
+} from "@/features/admin/ui/admin-demand-ui";
 
 const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
 const DEMAND_TIMESTAMP_FALLBACK_TEXT = "Invalid date";
+const DEMAND_FIELD_EMPTY_TEXT = "Not provided";
 
 const DEMAND_STATUS_LABELS: Record<AdminDemandStatus, string> = {
   pending: "Pending",
@@ -59,6 +63,20 @@ describe("formatDemandTimestamp", () => {
 
   it("returns the fallback text for an empty timestamp", () => {
     expect(formatDemandTimestamp("")).toBe(DEMAND_TIMESTAMP_FALLBACK_TEXT);
+  });
+});
+
+describe("formatOptionalDemandFieldValue", () => {
+  it("uses the placeholder for absent, empty, and whitespace-only values", () => {
+    expect(formatOptionalDemandFieldValue(undefined)).toBe(
+      DEMAND_FIELD_EMPTY_TEXT,
+    );
+    expect(formatOptionalDemandFieldValue("")).toBe(DEMAND_FIELD_EMPTY_TEXT);
+    expect(formatOptionalDemandFieldValue("   ")).toBe(DEMAND_FIELD_EMPTY_TEXT);
+  });
+
+  it("keeps a provided value", () => {
+    expect(formatOptionalDemandFieldValue("Chest 92cm")).toBe("Chest 92cm");
   });
 });
 
