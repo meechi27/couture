@@ -86,7 +86,7 @@
 **Research:** Module ownership and dependency direction, direct imports versus barrel files.
 
 ## Step 10
-- [ ] **Title:** Unify the demand status display labels
+- [x] **Title:** Unify the demand status display labels
 
 **Concept:** One source of truth for demand status labels.
 

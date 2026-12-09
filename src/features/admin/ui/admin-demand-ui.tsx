@@ -1,5 +1,12 @@
 import type { AdminDemandStatus } from "@/features/admin/admin-demand.types";
 
+export const DEMAND_STATUS_LABELS: Record<AdminDemandStatus, string> = {
+  pending: "Pending",
+  approved: "Approved",
+  rejected: "Rejected",
+  completed: "Completed",
+};
+
 const DEMAND_STATUS_BADGE_CLASSES: Record<AdminDemandStatus, string> = {
   pending: "border-amber-200 bg-amber-50 text-amber-700",
   approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -15,10 +22,6 @@ const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat("en-GB", {
 
 export const DEMAND_ACTION_NOOP = () => undefined;
 
-function formatDemandStatusLabel(status: AdminDemandStatus): string {
-  return status.charAt(0).toUpperCase() + status.slice(1);
-}
-
 export function formatDemandTimestamp(createdAt: string): string {
   return DEMAND_TIMESTAMP_FORMATTER.format(new Date(createdAt));
 }
@@ -28,7 +31,7 @@ export function DemandStatusBadge({ status }: { status: AdminDemandStatus }) {
     <span
       className={`inline-flex min-h-7 items-center rounded-full border px-2.5 text-xs font-medium ${DEMAND_STATUS_BADGE_CLASSES[status]}`}
     >
-      {formatDemandStatusLabel(status)}
+      {DEMAND_STATUS_LABELS[status]}
     </span>
   );
 }

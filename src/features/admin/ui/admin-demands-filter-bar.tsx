@@ -2,6 +2,7 @@ import {
   ADMIN_DEMAND_STATUSES,
   type AdminDemandStatus,
 } from "@/features/admin/admin-demand.types";
+import { DEMAND_STATUS_LABELS } from "@/features/admin/ui/admin-demand-ui";
 
 type AdminDemandStatusFilter = "all" | AdminDemandStatus;
 
@@ -10,13 +11,7 @@ const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
   ...ADMIN_DEMAND_STATUSES,
 ];
 
-const DEMAND_STATUS_FILTER_LABELS: Record<AdminDemandStatusFilter, string> = {
-  all: "All",
-  pending: "Pending",
-  approved: "Approved",
-  rejected: "Rejected",
-  completed: "Completed",
-};
+const ALL_DEMAND_STATUS_FILTER_LABEL = "All";
 
 export function AdminDemandsFilterBar() {
   return (
@@ -51,7 +46,9 @@ export function AdminDemandsFilterBar() {
                 type="button"
                 className="min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
               >
-                {DEMAND_STATUS_FILTER_LABELS[status]}
+                {status === "all"
+                  ? ALL_DEMAND_STATUS_FILTER_LABEL
+                  : DEMAND_STATUS_LABELS[status]}
               </button>
             ))}
           </div>
