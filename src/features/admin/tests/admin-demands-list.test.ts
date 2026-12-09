@@ -12,6 +12,7 @@ import {
 import { formatDemandTimestamp } from "@/features/admin/ui/admin-demand-ui";
 
 const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
+const DEMAND_TIMESTAMP_FALLBACK_TEXT = "Invalid date";
 
 const DEMAND_STATUS_LABELS: Record<AdminDemandStatus, string> = {
   pending: "Pending",
@@ -48,6 +49,16 @@ describe("formatDemandTimestamp", () => {
     expect(formatDemandTimestamp("2026-12-07T14:20:00Z")).toBe(
       DEMAND_TIMESTAMP_TEXT,
     );
+  });
+
+  it("returns the fallback text for a malformed timestamp", () => {
+    expect(formatDemandTimestamp("not-a-date")).toBe(
+      DEMAND_TIMESTAMP_FALLBACK_TEXT,
+    );
+  });
+
+  it("returns the fallback text for an empty timestamp", () => {
+    expect(formatDemandTimestamp("")).toBe(DEMAND_TIMESTAMP_FALLBACK_TEXT);
   });
 });
 

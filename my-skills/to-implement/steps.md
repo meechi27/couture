@@ -1,4 +1,4 @@
-# w
+# wexplai
 ## Step 1
 - [x] **Title:** Define the admin demand data contract and status types
 
@@ -103,7 +103,7 @@
 **Research:** Intl locale resolution, deterministic tests for formatted dates.
 
 ## Step 12
-- [ ] **Title:** Add an invalid-date fallback to the timestamp formatter
+- [x] **Title:** Add an invalid-date fallback to the timestamp formatter
 
 **Concept:** A failure path for unparseable demand timestamps.
 

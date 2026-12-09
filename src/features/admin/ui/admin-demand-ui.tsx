@@ -30,8 +30,16 @@ const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat(
 
 export const DEMAND_ACTION_NOOP = () => undefined;
 
+const DEMAND_TIMESTAMP_FALLBACK_VALUE = "Invalid date";
+
 export function formatDemandTimestamp(createdAt: string): string {
-  return DEMAND_TIMESTAMP_FORMATTER.format(new Date(createdAt));
+  const parsedDate = new Date(createdAt);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return DEMAND_TIMESTAMP_FALLBACK_VALUE;
+  }
+
+  return DEMAND_TIMESTAMP_FORMATTER.format(parsedDate);
 }
 
 export function DemandStatusBadge({ status }: { status: AdminDemandStatus }) {
