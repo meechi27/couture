@@ -17,6 +17,87 @@ interface AdminDemandDetailModalProps {
 }
 
 const DEMAND_DETAIL_MODAL_TITLE_ID = "admin-demand-detail-title";
+const DEMAND_DETAIL_MODAL_DESCRIPTION_ID = "admin-demand-detail-description";
+const DEMAND_DETAIL_MODAL_FOCUSABLE_SELECTOR =
+  "a[href], button:not([disabled])";
+
+interface InertBackgroundElement {
+  element: HTMLElement;
+  wasInert: boolean;
+}
+
+function hideBackgroundFromAssistiveTechnology(
+  dialogElement: HTMLElement | null,
+): InertBackgroundElement[] {
+  const inertBackgroundElements: InertBackgroundElement[] = [];
+
+  let currentElement = dialogElement;
+  while (currentElement && currentElement !== document.body) {
+    const parentElement = currentElement.parentElement;
+    if (!parentElement) {
+      break;
+    }
+
+    for (const sibling of Array.from(parentElement.children)) {
+      if (sibling !== currentElement && sibling instanceof HTMLElement) {
+        inertBackgroundElements.push({
+          element: sibling,
+          wasInert: sibling.inert,
+        });
+        sibling.inert = true;
+      }
+    }
+
+    currentElement = parentElement;
+  }
+
+  return inertBackgroundElements;
+}
+
+function restoreBackgroundAvailability(
+  inertBackgroundElements: InertBackgroundElement[],
+): void {
+  for (const { element, wasInert } of inertBackgroundElements) {
+    element.inert = wasInert;
+  }
+}
+
+function keepFocusInsideDialog(
+  event: KeyboardEvent,
+  dialogElement: HTMLElement | null,
+  activeElement: Element | null,
+): void {
+  const focusableElements = Array.from(
+    dialogElement?.querySelectorAll<HTMLElement>(
+      DEMAND_DETAIL_MODAL_FOCUSABLE_SELECTOR,
+    ) ?? [],
+  );
+
+  if (focusableElements.length === 0) {
+    return;
+  }
+
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+
+  if (!dialogElement?.contains(activeElement)) {
+    event.preventDefault();
+    if (event.shiftKey) {
+      lastElement.focus();
+    } else {
+      firstElement.focus();
+    }
+    return;
+  }
+
+  if (event.shiftKey && activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
+  }
+}
 
 function DemandDetailField({
   label,
@@ -38,6 +119,7 @@ export function AdminDemandDetailModal({
   onClose,
 }: AdminDemandDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -54,9 +136,18 @@ export function AdminDemandDetailModal({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    const inertBackgroundElements = hideBackgroundFromAssistiveTechnology(
+      dialogRef.current,
+    );
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         onClose();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        keepFocusInsideDialog(event, dialogRef.current, document.activeElement);
       }
     }
 
@@ -65,6 +156,7 @@ export function AdminDemandDetailModal({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      restoreBackgroundAvailability(inertBackgroundElements);
       previouslyFocusedElementRef.current?.focus();
     };
   }, [demand, onClose]);
@@ -83,9 +175,11 @@ export function AdminDemandDetailModal({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={DEMAND_DETAIL_MODAL_TITLE_ID}
+        aria-describedby={DEMAND_DETAIL_MODAL_DESCRIPTION_ID}
         className="max-h-full w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
       >
         <div className="flex items-start justify-between gap-4">
@@ -96,6 +190,10 @@ export function AdminDemandDetailModal({
             >
               Demand details
             </h2>
+            <p id={DEMAND_DETAIL_MODAL_DESCRIPTION_ID} className="sr-only">
+              Demand {demand.id} from {demand.customerName} for{" "}
+              {demand.productName}.
+            </p>
             <p className="mt-1 text-sm text-neutral-500">{demand.id}</p>
           </div>
           <button

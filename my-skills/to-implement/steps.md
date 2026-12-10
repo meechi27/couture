@@ -130,7 +130,7 @@
 **Research:** Callback identity, effect cleanup semantics, React effect re-run rules.
 
 ## Step 15
-- [ ] **Title:** Contain focus inside the modal and hide the background
+- [x] **Title:** Contain focus inside the modal and hide the background
 
 **Concept:** Complete modal dialog semantics.
 
