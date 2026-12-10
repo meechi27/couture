@@ -64,7 +64,7 @@
 **Research:** Derived state vs. duplicated state in React.
 
 ## Step 8
-- [ ] **Title:** Add unit tests for demand filtering and mutations
+- [x] **Title:** Add unit tests for demand filtering and mutations
 
 **Concept:** Unit testing pure business logic in Node/Vitest.
 
@@ -73,7 +73,7 @@
 **Research:** Vitest unit testing for pure TypeScript helpers.
 
 ## Step 9
-- [ ] **Title:** Verify the demands feature
+- [x] **Title:** Verify the demands feature
 
 **Concept:** Final verification of tests, lint, and typecheck.
 
