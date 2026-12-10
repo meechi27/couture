@@ -19,7 +19,7 @@
 **Research:** Immutable array updates in TypeScript.
 
 ## Step 3
-- [ ] **Title:** Make `AdminDemandsFilterBar` a controlled component
+- [x] **Title:** Make `AdminDemandsFilterBar` a controlled component
 
 **Concept:** Controlled form and filter inputs.
 

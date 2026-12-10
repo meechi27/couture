@@ -1,13 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import {
-  ADMIN_DEMAND_STATUSES,
-  type AdminDemandStatus,
-} from "@/features/admin/admin-demand.types";
+import { ADMIN_DEMAND_STATUSES } from "@/features/admin/admin-demand.types";
+import type { AdminDemandStatusFilter } from "@/features/admin/lib/filter-demands";
 import { DEMAND_STATUS_LABELS } from "@/features/admin/ui/admin-demand-ui";
-
-type AdminDemandStatusFilter = "all" | AdminDemandStatus;
 
 const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
   "all",
@@ -15,12 +10,20 @@ const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
 ];
 
 const ALL_DEMAND_STATUS_FILTER_LABEL = "All";
-const DEFAULT_DEMAND_STATUS_FILTER: AdminDemandStatusFilter = "all";
 
-export function AdminDemandsFilterBar() {
-  const [activeStatusFilter, setActiveStatusFilter] =
-    useState<AdminDemandStatusFilter>(DEFAULT_DEMAND_STATUS_FILTER);
+interface AdminDemandsFilterBarProps {
+  searchQuery: string;
+  onSearchQueryChange: (searchQuery: string) => void;
+  activeStatusFilter: AdminDemandStatusFilter;
+  onActiveStatusFilterChange: (statusFilter: AdminDemandStatusFilter) => void;
+}
 
+export function AdminDemandsFilterBar({
+  searchQuery,
+  onSearchQueryChange,
+  activeStatusFilter,
+  onActiveStatusFilterChange,
+}: AdminDemandsFilterBarProps) {
   return (
     <section
       aria-label="Demand filters"
@@ -37,6 +40,8 @@ export function AdminDemandsFilterBar() {
           <input
             id="admin-demand-search"
             type="search"
+            value={searchQuery}
+            onChange={(event) => onSearchQueryChange(event.target.value)}
             placeholder="Customer, product, or phone"
             className="mt-1 min-h-10 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
           />
@@ -52,7 +57,7 @@ export function AdminDemandsFilterBar() {
                 key={status}
                 type="button"
                 aria-pressed={status === activeStatusFilter}
-                onClick={() => setActiveStatusFilter(status)}
+                onClick={() => onActiveStatusFilterChange(status)}
                 className={
                   status === activeStatusFilter
                     ? "min-h-10 rounded-md border border-neutral-900 bg-neutral-900 px-4 text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"

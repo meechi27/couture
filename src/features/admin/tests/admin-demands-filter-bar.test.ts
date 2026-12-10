@@ -4,7 +4,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AdminDemandsFilterBar } from "@/features/admin/ui/admin-demands-filter-bar";
 
 function renderFilterBar(): string {
-  return renderToStaticMarkup(createElement(AdminDemandsFilterBar));
+  return renderToStaticMarkup(
+    createElement(AdminDemandsFilterBar, {
+      searchQuery: "",
+      onSearchQueryChange: () => undefined,
+      activeStatusFilter: "all",
+      onActiveStatusFilterChange: () => undefined,
+    }),
+  );
 }
 
 describe("AdminDemandsFilterBar rendering", () => {
