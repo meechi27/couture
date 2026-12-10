@@ -55,7 +55,7 @@
 **Research:** WAI-ARIA `alertdialog` pattern, focus management, and `Escape`/backdrop dismissal.
 
 ## Step 7
-- [ ] **Title:** Wire filtering, mutations, and delete confirmation in `AdminDemandsView`
+- [x] **Title:** Wire filtering, mutations, and delete confirmation in `AdminDemandsView`
 
 **Concept:** Derived state and single-source-of-truth state orchestration.
 
