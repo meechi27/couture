@@ -1,7 +1,7 @@
 # Steps
 
 ## Step 1
-- [ ] **Title:** Create the pure demand filtering helper
+- [x] **Title:** Create the pure demand filtering helper
 
 **Concept:** Pure list filtering by search query and status.
 
