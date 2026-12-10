@@ -157,7 +157,7 @@
 **Research:** Pure state transitions, separating state logic from React components.
 
 ## Step 18
-- [ ] **Title:** Add selection state to the status filter controls
+- [x] **Title:** Add selection state to the status filter controls
 
 **Concept:** Readable filter semantics for the visual-only controls.
 

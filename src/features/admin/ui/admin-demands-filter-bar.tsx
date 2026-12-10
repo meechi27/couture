@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   ADMIN_DEMAND_STATUSES,
   type AdminDemandStatus,
@@ -12,8 +15,12 @@ const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
 ];
 
 const ALL_DEMAND_STATUS_FILTER_LABEL = "All";
+const DEFAULT_DEMAND_STATUS_FILTER: AdminDemandStatusFilter = "all";
 
 export function AdminDemandsFilterBar() {
+  const [activeStatusFilter, setActiveStatusFilter] =
+    useState<AdminDemandStatusFilter>(DEFAULT_DEMAND_STATUS_FILTER);
+
   return (
     <section
       aria-label="Demand filters"
@@ -44,7 +51,13 @@ export function AdminDemandsFilterBar() {
               <button
                 key={status}
                 type="button"
-                className="min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+                aria-pressed={status === activeStatusFilter}
+                onClick={() => setActiveStatusFilter(status)}
+                className={
+                  status === activeStatusFilter
+                    ? "min-h-10 rounded-md border border-neutral-900 bg-neutral-900 px-4 text-sm font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2"
+                    : "min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+                }
               >
                 {status === "all"
                   ? ALL_DEMAND_STATUS_FILTER_LABEL
