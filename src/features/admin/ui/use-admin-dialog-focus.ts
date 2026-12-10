@@ -3,11 +3,6 @@
 import { useEffect, type RefObject } from "react";
 import { handleDemandDialogDismissal } from "@/features/admin/ui/admin-dialog-dismissal";
 
-interface InertBackgroundElement {
-  element: HTMLElement;
-  wasInert: boolean;
-}
-
 interface AdminDialogFocusOptions {
   isOpen: boolean;
   dialogRef: RefObject<HTMLElement | null>;
@@ -16,11 +11,13 @@ interface AdminDialogFocusOptions {
 }
 
 const OPEN_ADMIN_DIALOGS: symbol[] = [];
+const INERT_DIALOG_COUNTS = new WeakMap<HTMLElement, number>();
+let previousBodyOverflow: string | null = null;
 
 function hideBackgroundFromAssistiveTechnology(
   dialogElement: HTMLElement | null,
-): InertBackgroundElement[] {
-  const inertBackgroundElements: InertBackgroundElement[] = [];
+): HTMLElement[] {
+  const trackedElements: HTMLElement[] = [];
 
   let currentElement = dialogElement;
   while (currentElement && currentElement !== document.body) {
@@ -31,25 +28,30 @@ function hideBackgroundFromAssistiveTechnology(
 
     for (const sibling of Array.from(parentElement.children)) {
       if (sibling !== currentElement && sibling instanceof HTMLElement) {
-        inertBackgroundElements.push({
-          element: sibling,
-          wasInert: sibling.inert,
-        });
-        sibling.inert = true;
+        const currentCount = INERT_DIALOG_COUNTS.get(sibling) ?? 0;
+        if (currentCount > 0 || !sibling.inert) {
+          INERT_DIALOG_COUNTS.set(sibling, currentCount + 1);
+          sibling.inert = true;
+          trackedElements.push(sibling);
+        }
       }
     }
 
     currentElement = parentElement;
   }
 
-  return inertBackgroundElements;
+  return trackedElements;
 }
 
-function restoreBackgroundAvailability(
-  inertBackgroundElements: InertBackgroundElement[],
-): void {
-  for (const { element, wasInert } of inertBackgroundElements) {
-    element.inert = wasInert;
+function restoreBackgroundAvailability(trackedElements: HTMLElement[]): void {
+  for (const element of trackedElements) {
+    const nextCount = (INERT_DIALOG_COUNTS.get(element) ?? 1) - 1;
+    if (nextCount <= 0) {
+      INERT_DIALOG_COUNTS.delete(element);
+      element.inert = false;
+    } else {
+      INERT_DIALOG_COUNTS.set(element, nextCount);
+    }
   }
 }
 
@@ -76,6 +78,10 @@ export function useAdminDialogFocus({
     }
 
     const dialogToken = Symbol("admin-dialog");
+    if (OPEN_ADMIN_DIALOGS.length === 0) {
+      previousBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
     OPEN_ADMIN_DIALOGS.push(dialogToken);
 
     const previouslyFocusedElement =
@@ -83,9 +89,6 @@ export function useAdminDialogFocus({
         ? document.activeElement
         : null;
     initialFocusRef.current?.focus();
-
-    const previousBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const inertBackgroundElements = hideBackgroundFromAssistiveTechnology(
       dialogRef.current,
@@ -109,9 +112,12 @@ export function useAdminDialogFocus({
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousBodyOverflow;
       restoreBackgroundAvailability(inertBackgroundElements);
       removeOpenAdminDialog(dialogToken);
+      if (OPEN_ADMIN_DIALOGS.length === 0) {
+        document.body.style.overflow = previousBodyOverflow ?? "";
+        previousBodyOverflow = null;
+      }
       previouslyFocusedElement?.focus();
     };
   }, [isOpen, dialogRef, initialFocusRef, onClose]);
