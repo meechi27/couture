@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
+import { handleDemandDialogDismissal } from "@/features/admin/ui/admin-dialog-dismissal";
 import { CloseIcon } from "@/features/admin/ui/admin-icons";
 import {
   DemandActionButton,
@@ -9,6 +10,7 @@ import {
   formatDemandTimestamp,
   formatOptionalDemandFieldValue,
 } from "@/features/admin/ui/admin-demand-ui";
+import { useAdminDialogFocus } from "@/features/admin/ui/use-admin-dialog-focus";
 
 interface AdminDemandDetailModalProps {
   demand: AdminDemand | null;
@@ -21,123 +23,6 @@ interface AdminDemandDetailModalProps {
 
 const DEMAND_DETAIL_MODAL_TITLE_ID = "admin-demand-detail-title";
 const DEMAND_DETAIL_MODAL_DESCRIPTION_ID = "admin-demand-detail-description";
-const DEMAND_DETAIL_MODAL_FOCUSABLE_SELECTOR =
-  "a[href], button:not([disabled])";
-
-type DemandDialogDismissalEventType = "keydown" | "backdropMouseDown";
-
-interface DemandDialogDismissalEvent {
-  key?: string;
-  shiftKey?: boolean;
-  target: EventTarget | null;
-  currentTarget: EventTarget | null;
-  preventDefault: () => void;
-}
-
-export function handleDemandDialogDismissal(
-  eventType: DemandDialogDismissalEventType,
-  dismissalEvent: DemandDialogDismissalEvent,
-  dialogElement: HTMLElement | null,
-  activeElement: Element | null,
-  onClose: () => void,
-): void {
-  if (eventType === "backdropMouseDown") {
-    if (dismissalEvent.target === dismissalEvent.currentTarget) {
-      onClose();
-    }
-    return;
-  }
-
-  if (dismissalEvent.key === "Escape") {
-    onClose();
-    return;
-  }
-
-  if (dismissalEvent.key === "Tab") {
-    keepFocusInsideDialog(dismissalEvent, dialogElement, activeElement);
-  }
-}
-
-interface InertBackgroundElement {
-  element: HTMLElement;
-  wasInert: boolean;
-}
-
-function hideBackgroundFromAssistiveTechnology(
-  dialogElement: HTMLElement | null,
-): InertBackgroundElement[] {
-  const inertBackgroundElements: InertBackgroundElement[] = [];
-
-  let currentElement = dialogElement;
-  while (currentElement && currentElement !== document.body) {
-    const parentElement = currentElement.parentElement;
-    if (!parentElement) {
-      break;
-    }
-
-    for (const sibling of Array.from(parentElement.children)) {
-      if (sibling !== currentElement && sibling instanceof HTMLElement) {
-        inertBackgroundElements.push({
-          element: sibling,
-          wasInert: sibling.inert,
-        });
-        sibling.inert = true;
-      }
-    }
-
-    currentElement = parentElement;
-  }
-
-  return inertBackgroundElements;
-}
-
-function restoreBackgroundAvailability(
-  inertBackgroundElements: InertBackgroundElement[],
-): void {
-  for (const { element, wasInert } of inertBackgroundElements) {
-    element.inert = wasInert;
-  }
-}
-
-function keepFocusInsideDialog(
-  dismissalEvent: Pick<
-    DemandDialogDismissalEvent,
-    "shiftKey" | "preventDefault"
-  >,
-  dialogElement: HTMLElement | null,
-  activeElement: Element | null,
-): void {
-  const focusableElements = Array.from(
-    dialogElement?.querySelectorAll<HTMLElement>(
-      DEMAND_DETAIL_MODAL_FOCUSABLE_SELECTOR,
-    ) ?? [],
-  );
-
-  if (focusableElements.length === 0) {
-    return;
-  }
-
-  const firstElement = focusableElements[0];
-  const lastElement = focusableElements[focusableElements.length - 1];
-
-  if (!dialogElement?.contains(activeElement)) {
-    dismissalEvent.preventDefault();
-    if (dismissalEvent.shiftKey) {
-      lastElement.focus();
-    } else {
-      firstElement.focus();
-    }
-    return;
-  }
-
-  if (dismissalEvent.shiftKey && activeElement === firstElement) {
-    dismissalEvent.preventDefault();
-    lastElement.focus();
-  } else if (!dismissalEvent.shiftKey && activeElement === lastElement) {
-    dismissalEvent.preventDefault();
-    firstElement.focus();
-  }
-}
 
 function DemandDetailField({
   label,
@@ -164,45 +49,13 @@ export function AdminDemandDetailModal({
 }: AdminDemandDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const previouslyFocusedElementRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!demand) {
-      return;
-    }
-
-    previouslyFocusedElementRef.current =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    closeButtonRef.current?.focus();
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const inertBackgroundElements = hideBackgroundFromAssistiveTechnology(
-      dialogRef.current,
-    );
-
-    function handleKeyDown(event: KeyboardEvent) {
-      handleDemandDialogDismissal(
-        "keydown",
-        event,
-        dialogRef.current,
-        document.activeElement,
-        onClose,
-      );
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = previousOverflow;
-      restoreBackgroundAvailability(inertBackgroundElements);
-      previouslyFocusedElementRef.current?.focus();
-    };
-  }, [demand, onClose]);
+  useAdminDialogFocus({
+    isOpen: demand !== null,
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+    onClose,
+  });
 
   if (!demand) {
     return null;

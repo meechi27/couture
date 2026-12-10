@@ -2,10 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
-import {
-  AdminDemandDetailModal,
-  handleDemandDialogDismissal,
-} from "@/features/admin/ui/admin-demand-detail-modal";
+import { handleDemandDialogDismissal } from "@/features/admin/ui/admin-dialog-dismissal";
+import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
 
 const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
 

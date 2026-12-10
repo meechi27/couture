@@ -46,7 +46,7 @@
 **Research:** none
 
 ## Step 6
-- [ ] **Title:** Create the accessible delete confirmation dialog
+- [x] **Title:** Create the accessible delete confirmation dialog
 
 **Concept:** Accessible confirmation dialog (`alertdialog`) for destructive actions.
 

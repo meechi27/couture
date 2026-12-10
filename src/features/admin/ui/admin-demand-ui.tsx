@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import type { AdminDemandStatus } from "@/features/admin/admin-demand.types";
 
 export const DEMAND_STATUS_LABELS: Record<AdminDemandStatus, string> = {
@@ -66,12 +67,15 @@ export function DemandStatusBadge({ status }: { status: AdminDemandStatus }) {
 export function DemandActionButton({
   label,
   onClick,
+  ref,
 }: {
   label: string;
   onClick: () => void;
+  ref?: Ref<HTMLButtonElement>;
 }) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       className="inline-flex min-h-9 items-center justify-center rounded-md border border-neutral-300 px-3 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
