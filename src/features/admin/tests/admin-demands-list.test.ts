@@ -38,6 +38,19 @@ const sampleDemand: AdminDemand = {
   createdAt: "2026-12-07T14:20:00Z",
 };
 
+function renderDemandsList(demands: readonly AdminDemand[]): string {
+  return renderToStaticMarkup(
+    createElement(AdminDemandsList, {
+      demands,
+      onViewDemand: () => undefined,
+      onApproveDemand: () => undefined,
+      onRejectDemand: () => undefined,
+      onCompleteDemand: () => undefined,
+      onDeleteDemand: () => undefined,
+    }),
+  );
+}
+
 describe("isAdminDemandsListEmpty", () => {
   it("evaluates true when the demand list is empty", () => {
     expect(isAdminDemandsListEmpty([])).toBe(true);
@@ -82,12 +95,7 @@ describe("formatOptionalDemandFieldValue", () => {
 
 describe("AdminDemandsList rendering states", () => {
   it("renders the empty state placeholder when no demands exist", () => {
-    const html = renderToStaticMarkup(
-      createElement(AdminDemandsList, {
-        demands: [],
-        onViewDemand: () => undefined,
-      }),
-    );
+    const html = renderDemandsList([]);
 
     expect(html).toContain("No demands found");
     expect(html).toContain(
@@ -97,12 +105,7 @@ describe("AdminDemandsList rendering states", () => {
   });
 
   it("renders demand rows with customer, product, status, timestamp, and actions", () => {
-    const html = renderToStaticMarkup(
-      createElement(AdminDemandsList, {
-        demands: [sampleDemand],
-        onViewDemand: () => undefined,
-      }),
-    );
+    const html = renderDemandsList([sampleDemand]);
 
     expect(html).toContain('aria-label="Demand list"');
     expect(html).toContain("Amira Benali");
@@ -123,12 +126,7 @@ describe("AdminDemandsList rendering states", () => {
     for (const status of Object.keys(
       DEMAND_STATUS_LABELS,
     ) as AdminDemandStatus[]) {
-      const html = renderToStaticMarkup(
-        createElement(AdminDemandsList, {
-          demands: [{ ...sampleDemand, status }],
-          onViewDemand: () => undefined,
-        }),
-      );
+      const html = renderDemandsList([{ ...sampleDemand, status }]);
 
       expect(html).toContain(`>${DEMAND_STATUS_LABELS[status]}<`);
     }

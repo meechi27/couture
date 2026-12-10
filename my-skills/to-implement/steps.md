@@ -28,7 +28,7 @@
 **Research:** Controlled components in React.
 
 ## Step 4
-- [ ] **Title:** Wire workflow action callbacks in `AdminDemandsList`
+- [x] **Title:** Wire workflow action callbacks in `AdminDemandsList`
 
 **Concept:** Lifting row action events to the parent container.
 

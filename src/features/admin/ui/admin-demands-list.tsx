@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
 import {
-  DEMAND_ACTION_NOOP,
   DemandActionButton,
   DemandStatusBadge,
   formatDemandTimestamp,
@@ -10,6 +9,10 @@ import {
 interface AdminDemandsListProps {
   demands: readonly AdminDemand[];
   onViewDemand: (demand: AdminDemand) => void;
+  onApproveDemand: (demand: AdminDemand) => void;
+  onRejectDemand: (demand: AdminDemand) => void;
+  onCompleteDemand: (demand: AdminDemand) => void;
+  onDeleteDemand: (demand: AdminDemand) => void;
 }
 
 const DEMAND_LIST_GRID_CLASSES =
@@ -41,6 +44,10 @@ function DemandField({
 export function AdminDemandsList({
   demands,
   onViewDemand,
+  onApproveDemand,
+  onRejectDemand,
+  onCompleteDemand,
+  onDeleteDemand,
 }: AdminDemandsListProps) {
   if (isAdminDemandsListEmpty(demands)) {
     return (
@@ -107,14 +114,20 @@ export function AdminDemandsList({
               />
               <DemandActionButton
                 label="Approve"
-                onClick={DEMAND_ACTION_NOOP}
+                onClick={() => onApproveDemand(demand)}
               />
-              <DemandActionButton label="Reject" onClick={DEMAND_ACTION_NOOP} />
+              <DemandActionButton
+                label="Reject"
+                onClick={() => onRejectDemand(demand)}
+              />
               <DemandActionButton
                 label="Complete"
-                onClick={DEMAND_ACTION_NOOP}
+                onClick={() => onCompleteDemand(demand)}
               />
-              <DemandActionButton label="Delete" onClick={DEMAND_ACTION_NOOP} />
+              <DemandActionButton
+                label="Delete"
+                onClick={() => onDeleteDemand(demand)}
+              />
             </div>
           </article>
         ))}

@@ -8,6 +8,7 @@ import {
 } from "@/features/admin/lib/admin-demand-selection";
 import type { AdminDemandStatusFilter } from "@/features/admin/lib/filter-demands";
 import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
+import { DEMAND_ACTION_NOOP } from "@/features/admin/ui/admin-demand-ui";
 import { AdminDemandsFilterBar } from "@/features/admin/ui/admin-demands-filter-bar";
 import { AdminDemandsList } from "@/features/admin/ui/admin-demands-list";
 
@@ -41,7 +42,14 @@ export function AdminDemandsView({ demands }: AdminDemandsViewProps) {
         activeStatusFilter={activeStatusFilter}
         onActiveStatusFilterChange={setActiveStatusFilter}
       />
-      <AdminDemandsList demands={demands} onViewDemand={openDemandDetail} />
+      <AdminDemandsList
+        demands={demands}
+        onViewDemand={openDemandDetail}
+        onApproveDemand={DEMAND_ACTION_NOOP}
+        onRejectDemand={DEMAND_ACTION_NOOP}
+        onCompleteDemand={DEMAND_ACTION_NOOP}
+        onDeleteDemand={DEMAND_ACTION_NOOP}
+      />
       <AdminDemandDetailModal
         demand={selectedDemand}
         onClose={closeDemandDetail}
