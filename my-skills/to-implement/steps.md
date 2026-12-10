@@ -166,7 +166,7 @@
 **Research:** Pressed-state semantics versus single-select group semantics, segmented control accessibility, accessible names for filter controls.
 
 ## Step 19
-- [ ] **Title:** Add rendering tests for the demands components
+- [x] **Title:** Add rendering tests for the demands components
 
 **Concept:** Render coverage for the new demands UI.
 
@@ -175,7 +175,7 @@
 **Research:** Static rendering limits for client components, non-snapshot assertions.
 
 ## Step 20
-- [ ] **Title:** Add behavior tests for modal dismissal and selection
+- [x] **Title:** Add behavior tests for modal dismissal and selection
 
 **Concept:** Covered open and close behavior for the demands UI.
 
