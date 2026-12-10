@@ -148,7 +148,7 @@
 **Research:** Pure event handlers, event target checks, testable keyboard handling.
 
 ## Step 17
-- [ ] **Title:** Extract the demand selection transitions into a plain helper
+- [x] **Title:** Extract the demand selection transitions into a plain helper
 
 **Concept:** Testable open and close selection state.
 

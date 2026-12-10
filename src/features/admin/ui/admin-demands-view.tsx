@@ -2,6 +2,10 @@
 
 import { useCallback, useState } from "react";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
+import {
+  closeDemandSelection,
+  openDemandSelection,
+} from "@/features/admin/lib/admin-demand-selection";
 import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
 import { AdminDemandsFilterBar } from "@/features/admin/ui/admin-demands-filter-bar";
 import { AdminDemandsList } from "@/features/admin/ui/admin-demands-list";
@@ -16,11 +20,11 @@ export function AdminDemandsView({ demands }: AdminDemandsViewProps) {
   );
 
   const openDemandDetail = useCallback((demand: AdminDemand) => {
-    setSelectedDemand(demand);
+    setSelectedDemand(openDemandSelection(demand));
   }, []);
 
   const closeDemandDetail = useCallback(() => {
-    setSelectedDemand(null);
+    setSelectedDemand(closeDemandSelection());
   }, []);
 
   return (
