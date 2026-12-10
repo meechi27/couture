@@ -139,7 +139,7 @@
 **Research:** WAI-ARIA dialog pattern, focus trap algorithms, the inert attribute, aria-describedby, focus restoration.
 
 ## Step 16
-- [ ] **Title:** Extract the modal dismissal logic into a plain handler
+- [x] **Title:** Extract the modal dismissal logic into a plain handler
 
 **Concept:** Testable modal keyboard and dismissal behavior.
 

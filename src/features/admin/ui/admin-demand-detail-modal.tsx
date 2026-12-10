@@ -21,6 +21,40 @@ const DEMAND_DETAIL_MODAL_DESCRIPTION_ID = "admin-demand-detail-description";
 const DEMAND_DETAIL_MODAL_FOCUSABLE_SELECTOR =
   "a[href], button:not([disabled])";
 
+type DemandDialogDismissalEventType = "keydown" | "backdropMouseDown";
+
+interface DemandDialogDismissalEvent {
+  key?: string;
+  shiftKey?: boolean;
+  target: EventTarget | null;
+  currentTarget: EventTarget | null;
+  preventDefault: () => void;
+}
+
+export function handleDemandDialogDismissal(
+  eventType: DemandDialogDismissalEventType,
+  dismissalEvent: DemandDialogDismissalEvent,
+  dialogElement: HTMLElement | null,
+  activeElement: Element | null,
+  onClose: () => void,
+): void {
+  if (eventType === "backdropMouseDown") {
+    if (dismissalEvent.target === dismissalEvent.currentTarget) {
+      onClose();
+    }
+    return;
+  }
+
+  if (dismissalEvent.key === "Escape") {
+    onClose();
+    return;
+  }
+
+  if (dismissalEvent.key === "Tab") {
+    keepFocusInsideDialog(dismissalEvent, dialogElement, activeElement);
+  }
+}
+
 interface InertBackgroundElement {
   element: HTMLElement;
   wasInert: boolean;
@@ -63,7 +97,10 @@ function restoreBackgroundAvailability(
 }
 
 function keepFocusInsideDialog(
-  event: KeyboardEvent,
+  dismissalEvent: Pick<
+    DemandDialogDismissalEvent,
+    "shiftKey" | "preventDefault"
+  >,
   dialogElement: HTMLElement | null,
   activeElement: Element | null,
 ): void {
@@ -81,8 +118,8 @@ function keepFocusInsideDialog(
   const lastElement = focusableElements[focusableElements.length - 1];
 
   if (!dialogElement?.contains(activeElement)) {
-    event.preventDefault();
-    if (event.shiftKey) {
+    dismissalEvent.preventDefault();
+    if (dismissalEvent.shiftKey) {
       lastElement.focus();
     } else {
       firstElement.focus();
@@ -90,11 +127,11 @@ function keepFocusInsideDialog(
     return;
   }
 
-  if (event.shiftKey && activeElement === firstElement) {
-    event.preventDefault();
+  if (dismissalEvent.shiftKey && activeElement === firstElement) {
+    dismissalEvent.preventDefault();
     lastElement.focus();
-  } else if (!event.shiftKey && activeElement === lastElement) {
-    event.preventDefault();
+  } else if (!dismissalEvent.shiftKey && activeElement === lastElement) {
+    dismissalEvent.preventDefault();
     firstElement.focus();
   }
 }
@@ -141,14 +178,13 @@ export function AdminDemandDetailModal({
     );
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onClose();
-        return;
-      }
-
-      if (event.key === "Tab") {
-        keepFocusInsideDialog(event, dialogRef.current, document.activeElement);
-      }
+      handleDemandDialogDismissal(
+        "keydown",
+        event,
+        dialogRef.current,
+        document.activeElement,
+        onClose,
+      );
     }
 
     document.addEventListener("keydown", handleKeyDown);
@@ -169,9 +205,13 @@ export function AdminDemandDetailModal({
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 motion-safe:animate-fade-in"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
+        handleDemandDialogDismissal(
+          "backdropMouseDown",
+          event,
+          dialogRef.current,
+          document.activeElement,
+          onClose,
+        );
       }}
     >
       <div
