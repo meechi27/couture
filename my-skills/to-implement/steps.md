@@ -37,7 +37,7 @@
 **Research:** Callback props and event delegation in React.
 
 ## Step 5
-- [ ] **Title:** Wire workflow action callbacks in `AdminDemandDetailModal`
+- [x] **Title:** Wire workflow action callbacks in `AdminDemandDetailModal`
 
 **Concept:** Lifting modal action events to the parent container.
 

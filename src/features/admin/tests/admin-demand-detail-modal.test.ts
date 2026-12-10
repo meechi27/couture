@@ -34,6 +34,10 @@ function renderModal(demand: AdminDemand | null): string {
     createElement(AdminDemandDetailModal, {
       demand,
       onClose: () => undefined,
+      onApproveDemand: () => undefined,
+      onRejectDemand: () => undefined,
+      onCompleteDemand: () => undefined,
+      onDeleteDemand: () => undefined,
     }),
   );
 }

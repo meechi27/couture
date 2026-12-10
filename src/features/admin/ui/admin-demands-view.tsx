@@ -53,6 +53,10 @@ export function AdminDemandsView({ demands }: AdminDemandsViewProps) {
       <AdminDemandDetailModal
         demand={selectedDemand}
         onClose={closeDemandDetail}
+        onApproveDemand={DEMAND_ACTION_NOOP}
+        onRejectDemand={DEMAND_ACTION_NOOP}
+        onCompleteDemand={DEMAND_ACTION_NOOP}
+        onDeleteDemand={DEMAND_ACTION_NOOP}
       />
     </div>
   );

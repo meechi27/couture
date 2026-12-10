@@ -4,7 +4,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
 import { CloseIcon } from "@/features/admin/ui/admin-icons";
 import {
-  DEMAND_ACTION_NOOP,
   DemandActionButton,
   DemandStatusBadge,
   formatDemandTimestamp,
@@ -14,6 +13,10 @@ import {
 interface AdminDemandDetailModalProps {
   demand: AdminDemand | null;
   onClose: () => void;
+  onApproveDemand: (demand: AdminDemand) => void;
+  onRejectDemand: (demand: AdminDemand) => void;
+  onCompleteDemand: (demand: AdminDemand) => void;
+  onDeleteDemand: (demand: AdminDemand) => void;
 }
 
 const DEMAND_DETAIL_MODAL_TITLE_ID = "admin-demand-detail-title";
@@ -154,6 +157,10 @@ function DemandDetailField({
 export function AdminDemandDetailModal({
   demand,
   onClose,
+  onApproveDemand,
+  onRejectDemand,
+  onCompleteDemand,
+  onDeleteDemand,
 }: AdminDemandDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -276,10 +283,22 @@ export function AdminDemandDetailModal({
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-2 border-t border-neutral-200 pt-4">
-          <DemandActionButton label="Approve" onClick={DEMAND_ACTION_NOOP} />
-          <DemandActionButton label="Reject" onClick={DEMAND_ACTION_NOOP} />
-          <DemandActionButton label="Complete" onClick={DEMAND_ACTION_NOOP} />
-          <DemandActionButton label="Delete" onClick={DEMAND_ACTION_NOOP} />
+          <DemandActionButton
+            label="Approve"
+            onClick={() => onApproveDemand(demand)}
+          />
+          <DemandActionButton
+            label="Reject"
+            onClick={() => onRejectDemand(demand)}
+          />
+          <DemandActionButton
+            label="Complete"
+            onClick={() => onCompleteDemand(demand)}
+          />
+          <DemandActionButton
+            label="Delete"
+            onClick={() => onDeleteDemand(demand)}
+          />
         </div>
       </div>
     </div>
