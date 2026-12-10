@@ -10,7 +10,7 @@
 **Research:** Pure array filtering and case-insensitive substring matching in TypeScript.
 
 ## Step 2
-- [ ] **Title:** Create the pure demand status-update and delete helpers
+- [x] **Title:** Create the pure demand status-update and delete helpers
 
 **Concept:** Immutable client-state transitions for demand records.
 
