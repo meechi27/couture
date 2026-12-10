@@ -121,7 +121,7 @@
 **Research:** Nullish versus falsy checks, normalizing optional strings at the display boundary.
 
 ## Step 14
-- [ ] **Title:** Stabilize the modal close callback
+- [x] **Title:** Stabilize the modal close callback
 
 **Concept:** Stable effect dependencies for the detail modal.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { AdminDemand } from "@/features/admin/admin-demand.types";
 import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
 import { AdminDemandsFilterBar } from "@/features/admin/ui/admin-demands-filter-bar";
@@ -15,13 +15,13 @@ export function AdminDemandsView({ demands }: AdminDemandsViewProps) {
     null,
   );
 
-  function openDemandDetail(demand: AdminDemand) {
+  const openDemandDetail = useCallback((demand: AdminDemand) => {
     setSelectedDemand(demand);
-  }
+  }, []);
 
-  function closeDemandDetail() {
+  const closeDemandDetail = useCallback(() => {
     setSelectedDemand(null);
-  }
+  }, []);
 
   return (
     <div className="space-y-6">
