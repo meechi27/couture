@@ -1,58 +1,57 @@
-# Technical Plan: Admin Demands UI (`/admin/demands`)
+# Technical Plan: Admin Demands Frontend Behavior (`/admin/demands`)
 
 ## Overview
-A UI-only first step for the `/admin/demands` management screen in the couture admin panel. It renders static mock customer demand records in a responsive list alongside visual-only filter/search controls and workflow action buttons (Approve, Reject, Complete, Delete). The only interactive behavior in this phase is opening and closing the inline detail modal for a selected demand.
+Wire the interactive frontend behavior for the `/admin/demands` management screen in local client state. Admins can search demands, filter by status, update demand statuses (Approve, Reject, Complete), and delete demands with a confirmation prompt, while keeping the detail modal synchronized with the current demand state.
 
 ## Goals and Non-Goals
 
 ### Goals
-- Add a **Demands** navigation item to the admin sidebar pointing to `/admin/demands`.
-- Build the `/admin/demands` page matching the existing admin layout and visual system.
-- Display a responsive list of mock demands showing summary fields (customer name, requested product, size, phone, status badge, and timestamp) plus an empty-state view.
-- Render the visual UI for filter/search controls and full workflow action buttons (View, Approve, Reject, Complete, Delete) as normal enabled-looking elements without wiring any business logic.
-- Implement open/close interaction for an accessible inline detail modal when clicking **View**, showing full demand details (including measurements and notes) alongside the unwired action buttons.
+- Wire **search** in `AdminDemandsFilterBar` to filter demands case-insensitively by customer name, product name, or phone number.
+- Wire **status filtering** in `AdminDemandsFilterBar` so selecting All or a specific status (`pending`, `approved`, `rejected`, `completed`) filters the displayed list, combined with the active search query.
+- Wire **Approve**, **Reject**, and **Complete** actions in both `AdminDemandsList` and `AdminDemandDetailModal` to update the target demand's status in local client state, keeping all action buttons enabled as in the current UI.
+- Wire **Delete** in both `AdminDemandsList` and `AdminDemandDetailModal` to open a confirmation prompt; confirming removes the demand from local client state and closes the detail modal if that demand is currently open.
+- Keep `AdminDemandDetailModal` synchronized with status updates made while the modal is open.
+- Cover filtering, status transitions, deletion, and modal synchronization with unit tests.
 
 ### Non-Goals
-- No filtering, searching, sorting, or pagination logic.
-- No status-transition, approval, rejection, completion, or deletion logic (no state mutations).
-- No server actions, API routes, or database persistence.
-- No authentication or authorization checks.
+- No backend persistence, server actions, API routes, or database writes (changes live in client memory and reset on page reload).
+- No authentication, authorization, or role checks.
+- No status-transition restrictions or disabling of action buttons based on current status.
+- No sorting or pagination.
 
 ## Constraints and Assumptions
-- Built on the existing Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4 stack.
-- Reuses existing admin shell components (`AdminSidebarProvider`, `AdminPageHeader`, `AdminIcons`) and demand domain definitions (`DEMAND_SIZES`).
-- Unwired controls (filter/search inputs and Approve, Reject, Complete, Delete buttons) are rendered as standard enabled-looking UI elements with no-op handlers.
-- Mock demand records reference products consistent with the existing mock product catalog.
+- Built on the existing Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, and Vitest stack.
+- `src/app/admin/demands/page.tsx` remains a Server Component passing initial `mockDemands` into `AdminDemandsView`.
+- Pure state-transition and filtering logic is kept outside React components so it can be unit-tested directly in Vitest's Node environment.
+- Uses an accessible inline confirmation dialog (matching the existing modal accessibility pattern) rather than browser-native `window.confirm`.
 
 ## Architecture
 
 ### Components & Responsibilities
-- **Admin Navigation (`src/features/admin/admin-navigation.ts`, `admin-icons.tsx`)**: Registers the `/admin/demands` route and its icon for desktop and mobile sidebars.
-- **Demands Route (`src/app/admin/demands/page.tsx`)**: Server route entry that renders the page header and passes static mock demand records to the demands UI container.
-- **Mock Demands & Types (`src/features/admin/` or `src/features/demand/`)**: Defines the admin demand record contract (submitted demand fields plus identifier, status, and timestamp) and static mock data.
-- **Demands View Container (`AdminDemandsView`)**: Thin client container holding only the selected demand state needed to open and close the detail modal.
-- **Demands Filter Bar (`AdminDemandsFilterBar`)**: Presentational component rendering the visual search input and status filter controls with no filtering behavior.
-- **Demands List (`AdminDemandsList`)**: Presentational component rendering responsive demand rows/cards with status badges, unwired action buttons, a **View** trigger, and an empty-state fallback.
-- **Demand Detail Modal (`AdminDemandDetailModal`)**: Accessible inline dialog displaying full demand details (customer info, product, size, measurements, notes, status, and unwired action buttons) with button, backdrop, and `Escape`-key dismissal.
+- **Pure Demand State & Filter Helpers (`src/features/admin/lib/`)**: Pure functions for filtering demands by search query and status, updating a demand's status, and removing a demand by ID.
+- **Demands View Container (`AdminDemandsView`)**: Owns the client-side demands array, search query, active status filter, selected demand ID (or derived selected demand), and pending delete-confirmation demand. Passes state and callbacks down to child components.
+- **Demands Filter Bar (`AdminDemandsFilterBar`)**: Controlled presentational component receiving the search query, active status filter, and change callbacks.
+- **Demands List (`AdminDemandsList`)**: Receives the filtered demands array and callbacks for View, Approve, Reject, Complete, and Delete.
+- **Demand Detail Modal (`AdminDemandDetailModal`)**: Receives the currently selected demand (synchronized from the demands array) and callbacks for Close, Approve, Reject, Complete, and Delete.
+- **Delete Confirmation Dialog (`AdminDemandDeleteDialog` or inline confirmation modal)**: Accessible confirmation dialog displaying the target demand's identifier/customer and Confirm/Cancel actions, with Escape and backdrop dismissal.
 
 ### Data Flow
-Static mock demand records flow from the `/admin/demands` route into `AdminDemandsView`, which passes them directly to `AdminDemandsList` without transformation. Clicking **View** on a row sets that demand as the active selection in local state, opening `AdminDemandDetailModal`; closing the modal clears the selection. All other buttons and filter inputs are visual placeholders with no-op handlers.
+Initial `mockDemands` flow from the `/admin/demands` Server Component into `AdminDemandsView` as initial client state. `AdminDemandsView` derives the visible list by applying the pure filter helper using the current search query and status filter. Triggering Approve, Reject, or Complete updates the matching demand in the client state array, which immediately updates both `AdminDemandsList` and `AdminDemandDetailModal`. Triggering Delete sets a pending-delete target; confirming removes the demand from the array, clears the pending-delete target, and clears the active detail selection if it matches the deleted demand.
 
 ## Technology Choices
-- **Inline Modal over Dedicated Route (`/admin/demands/[id]`)**: Chosen so admins can inspect full demand details in place without leaving the list view. Tradeoff: individual demands are not deep-linkable by URL.
-- **UI-Only Scope with Static Mock Data**: Keeps this step focused on layout, visual hierarchy, and modal accessibility before introducing state management, validation, or persistence.
-- **Native Dialog / ARIA Modal Semantics**: Achieves accessible modal behavior using standard HTML/ARIA attributes and Tailwind CSS without adding third-party UI libraries.
+- **Client-side `useState` in `AdminDemandsView`**: Keeps all demands, filter, and modal state local to the feature boundary without introducing external state libraries.
+- **Pure helper functions in `src/features/admin/lib/`**: Separates filtering and state-transition rules from React components for straightforward unit testing.
+- **Accessible inline confirmation dialog over `window.confirm`**: Matches the existing `AdminDemandDetailModal` accessibility semantics (focus management, Escape/backdrop dismissal, ARIA roles) and avoids blocking browser dialogs.
 
 ## Risks and Open Unknowns
-- **Visual-only controls**: Because filter inputs and action buttons appear enabled without performing actions, future steps must wire them to real state/server actions before user-facing release.
+- **Ephemeral state**: Because there is no persistence layer yet, all status updates and deletions reset when the page reloads.
 
 ## Research List
-- **Accessible Modal Dialog Patterns (WAI-ARIA Dialog / HTML `<dialog>`)**: Matters for focus management, `Escape`-key handling, backdrop click dismissal, and screen-reader announcements in the detail modal.
-- **Next.js App Router Server vs. Client Component Boundaries**: Matters for keeping the route entry a Server Component while isolating modal open/close state to a small Client Component boundary.
+- **Derived state vs. duplicated state in React**: Matters for keeping `selectedDemand` in `AdminDemandDetailModal` synchronized with updates to the demands array without stale copies.
+- **Accessible confirmation dialog (`alertdialog` / `dialog` ARIA roles)**: Matters for focus trapping, `Escape` handling, and screen-reader announcements on destructive actions.
 
 ## Definition of Done
-- `/admin/demands` is accessible from the admin sidebar on desktop and mobile.
-- Mock demands render in a responsive list with an empty-state fallback.
-- Visual-only filter/search controls and enabled-looking action buttons (Approve, Reject, Complete, Delete) are present in the UI with no business logic attached.
-- Clicking **View** opens the inline modal with full demand details (including measurements and notes) and closes cleanly via close button, backdrop click, or `Escape`.
-- Component rendering and modal open/close behavior are covered by unit tests, and lint/typecheck pass.
+- Typing in the search input and selecting status filters in `AdminDemandsFilterBar` updates the displayed list in real time.
+- Clicking Approve, Reject, or Complete in either the list or the detail modal updates the demand's status badge in both places.
+- Clicking Delete opens a confirmation prompt; confirming removes the demand from the list and closes the detail modal if open, while canceling leaves the demand unchanged.
+- Pure unit tests cover filtering, status updates, and deletion; lint, typecheck, and the full Vitest suite pass.
