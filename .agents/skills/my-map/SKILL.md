@@ -33,11 +33,11 @@ Do **not** include module-to-module dependencies or lists of key functions, clas
 1. **Confirm the depth.** Use adaptive depth: a small project gets a short, flat map; a large project gets a layered map (folders summarized at the top, detail only where it matters so the map stays concise). Obey user overrides such as `"go deep"` or `"keep it light"`.
 2. **Apply the skip rules** above.
 3. **Scan the whole project** (read-only).
-4. **Write `my-skills/map.md`** (create `my-skills/` if missing), overwriting any previous version, with these sections:
-   - **Header:** the date of the scan and what was skipped, so a stale map is easy to spot.
-   - **Overview:** project type and stack, in a few lines.
-   - **Structure:** folders and files, each with a one-line purpose (layered on a large project).
-   - **Entry points:** where the app starts, the main routes, and the main commands.
-   - **Where things live:** for example, where auth, database access, or config live.
-   - **Conventions found:** naming, folder rules, test locations, and test framework.
+4. **Write `my-skills/map.md`** (create `my-skills/` if missing), overwriting any previous version. Format for lookup, not reading: one fact per line, no intro sentences or paragraphs, paths in backticks from the project root, no bold inside the map (headings are enough), and keep the same headings and area names across scans (if a section has nothing, write `none`). Use these six sections in this exact order:
+   - **Header:** scan date and skipped items, so a stale map is easy to spot.
+   - **Overview:** project type on one line, stack on one line.
+   - **Where things live:** a two-column table (`To work on | Go to`), one task per row, each pointing to the most specific folder or file.
+   - **Entry points:** one line per route or command; list each route once, with its path.
+   - **Conventions found:** short bullets (naming, folder rules, test locations, test framework), keeping notable exceptions to a convention.
+   - **Structure:** one line per folder, with a purpose of 10 words or fewer (layered on a large project); do not repeat details already in the table.
 5. **Report.** Say where the file is (`my-skills/map.md`), what was skipped, and anything you could not work out (`unclear`). Then stop.
