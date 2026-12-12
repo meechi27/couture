@@ -46,7 +46,7 @@
 **Research:** Accessible disabled button states in React and Tailwind CSS.
 
 ## Step 6
-- [ ] **Title:** Wire Server Actions, pending state, and error banner in `AdminDemandsView`
+- [x] **Title:** Wire Server Actions, pending state, and error banner in `AdminDemandsView`
 
 **Concept:** Awaiting Server Actions with `useTransition` and surfacing server errors.
 
