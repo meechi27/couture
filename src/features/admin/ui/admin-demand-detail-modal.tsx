@@ -14,6 +14,7 @@ import { useAdminDialogFocus } from "@/features/admin/ui/use-admin-dialog-focus"
 
 interface AdminDemandDetailModalProps {
   demand: AdminDemand | null;
+  isPending?: boolean;
   onClose: () => void;
   onApproveDemand: (demand: AdminDemand) => void;
   onRejectDemand: (demand: AdminDemand) => void;
@@ -41,6 +42,7 @@ function DemandDetailField({
 
 export function AdminDemandDetailModal({
   demand,
+  isPending = false,
   onClose,
   onApproveDemand,
   onRejectDemand,
@@ -138,18 +140,22 @@ export function AdminDemandDetailModal({
         <div className="mt-6 flex flex-wrap gap-2 border-t border-neutral-200 pt-4">
           <DemandActionButton
             label="Approve"
+            disabled={isPending}
             onClick={() => onApproveDemand(demand)}
           />
           <DemandActionButton
             label="Reject"
+            disabled={isPending}
             onClick={() => onRejectDemand(demand)}
           />
           <DemandActionButton
             label="Complete"
+            disabled={isPending}
             onClick={() => onCompleteDemand(demand)}
           />
           <DemandActionButton
             label="Delete"
+            disabled={isPending}
             onClick={() => onDeleteDemand(demand)}
           />
         </div>

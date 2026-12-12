@@ -67,18 +67,21 @@ export function DemandStatusBadge({ status }: { status: AdminDemandStatus }) {
 export function DemandActionButton({
   label,
   onClick,
+  disabled = false,
   ref,
 }: {
   label: string;
   onClick: () => void;
+  disabled?: boolean;
   ref?: Ref<HTMLButtonElement>;
 }) {
   return (
     <button
       ref={ref}
       type="button"
+      disabled={disabled}
       onClick={onClick}
-      className="inline-flex min-h-9 items-center justify-center rounded-md border border-neutral-300 px-3 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
+      className="inline-flex min-h-9 items-center justify-center rounded-md border border-neutral-300 px-3 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 disabled:cursor-not-allowed disabled:opacity-50"
     >
       {label}
     </button>

@@ -37,7 +37,7 @@
 **Research:** Next.js App Router `force-dynamic` route segment config.
 
 ## Step 5
-- [ ] **Title:** Support pending disabled state on demand action buttons and dialogs
+- [x] **Title:** Support pending disabled state on demand action buttons and dialogs
 
 **Concept:** Preventing duplicate mutations while awaiting server confirmation.
 

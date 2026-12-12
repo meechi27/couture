@@ -8,6 +8,7 @@ import { useAdminDialogFocus } from "@/features/admin/ui/use-admin-dialog-focus"
 
 interface AdminDemandDeleteDialogProps {
   demand: AdminDemand | null;
+  isPending?: boolean;
   onConfirm: (demand: AdminDemand) => void;
   onCancel: () => void;
 }
@@ -17,6 +18,7 @@ const DELETE_DIALOG_DESCRIPTION_ID = "admin-demand-delete-description";
 
 export function AdminDemandDeleteDialog({
   demand,
+  isPending = false,
   onConfirm,
   onCancel,
 }: AdminDemandDeleteDialogProps) {
@@ -73,10 +75,12 @@ export function AdminDemandDeleteDialog({
           <DemandActionButton
             ref={cancelButtonRef}
             label="Cancel"
+            disabled={isPending}
             onClick={onCancel}
           />
           <DemandActionButton
             label="Confirm Delete"
+            disabled={isPending}
             onClick={() => onConfirm(demand)}
           />
         </div>

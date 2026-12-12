@@ -8,6 +8,7 @@ import {
 
 interface AdminDemandsListProps {
   demands: readonly AdminDemand[];
+  isPending?: boolean;
   onViewDemand: (demand: AdminDemand) => void;
   onApproveDemand: (demand: AdminDemand) => void;
   onRejectDemand: (demand: AdminDemand) => void;
@@ -43,6 +44,7 @@ function DemandField({
 
 export function AdminDemandsList({
   demands,
+  isPending = false,
   onViewDemand,
   onApproveDemand,
   onRejectDemand,
@@ -114,18 +116,22 @@ export function AdminDemandsList({
               />
               <DemandActionButton
                 label="Approve"
+                disabled={isPending}
                 onClick={() => onApproveDemand(demand)}
               />
               <DemandActionButton
                 label="Reject"
+                disabled={isPending}
                 onClick={() => onRejectDemand(demand)}
               />
               <DemandActionButton
                 label="Complete"
+                disabled={isPending}
                 onClick={() => onCompleteDemand(demand)}
               />
               <DemandActionButton
                 label="Delete"
+                disabled={isPending}
                 onClick={() => onDeleteDemand(demand)}
               />
             </div>
