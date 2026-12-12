@@ -19,7 +19,7 @@
 **Research:** `globalThis` singleton pattern in Next.js, immutable array helpers in server stores.
 
 ## Step 3
-- [ ] **Title:** Create the admin demand Server Actions
+- [x] **Title:** Create the admin demand Server Actions
 
 **Concept:** Next.js `"use server"` mutation boundary with validation and cache revalidation.
 
