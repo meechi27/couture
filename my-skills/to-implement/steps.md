@@ -55,7 +55,7 @@
 **Research:** React `useTransition` with async Server Actions, `role="alert"` error banners.
 
 ## Step 7
-- [ ] **Title:** Add unit tests for the in-memory store and Server Actions
+- [x] **Title:** Add unit tests for the in-memory store and Server Actions
 
 **Concept:** Unit testing server store behavior and Next.js Server Actions in Vitest.
 
@@ -64,7 +64,7 @@
 **Research:** Mocking `next/cache` in Vitest.
 
 ## Step 8
-- [ ] **Title:** Verify the wired admin demands feature
+- [x] **Title:** Verify the wired admin demands feature
 
 **Concept:** Final verification of tests, lint, and typecheck.
 
