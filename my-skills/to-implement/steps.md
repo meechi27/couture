@@ -28,7 +28,7 @@
 **Research:** Next.js Server Actions (`"use server"`), `revalidatePath`, structured error returns without throwing.
 
 ## Step 4
-- [ ] **Title:** Load demands from the server store in `/admin/demands`
+- [x] **Title:** Load demands from the server store in `/admin/demands`
 
 **Concept:** Dynamic Server Component data loading.
 
