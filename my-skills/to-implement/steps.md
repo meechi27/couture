@@ -10,7 +10,7 @@
 **Research:** Zod enum and string validation schemas, discriminated union action result types in TypeScript.
 
 ## Step 2
-- [ ] **Title:** Create the `globalThis`-backed in-memory demands store
+- [x] **Title:** Create the `globalThis`-backed in-memory demands store
 
 **Concept:** Process-scoped in-memory server store surviving Next.js dev hot reloads.
 
