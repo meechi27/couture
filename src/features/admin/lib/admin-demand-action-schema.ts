@@ -4,7 +4,8 @@ import { ADMIN_DEMAND_STATUSES } from "@/features/admin/admin-demand.types";
 const demandIdSchema = z
   .string({ message: "Demand ID is required." })
   .trim()
-  .min(1, "Demand ID cannot be empty.");
+  .min(1, "Demand ID cannot be empty.")
+  .uuid("Invalid demand ID format.");
 
 export const deleteDemandSchema = z.object({
   demandId: demandIdSchema,

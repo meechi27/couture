@@ -13,7 +13,7 @@ export interface AdminDemand {
   id: string;
   customerName: string;
   phone: string;
-  productId: string;
+  productId: string | null;
   productName: string;
   size: DemandSize;
   measurements?: string;

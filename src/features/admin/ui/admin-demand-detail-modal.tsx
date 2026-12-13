@@ -119,7 +119,9 @@ export function AdminDemandDetailModal({
               {demand.productName}
             </span>
             <span className="mt-1 block text-xs text-neutral-500">
-              Product ID: {demand.productId}
+              {demand.productId
+                ? `Product ID: ${demand.productId}`
+                : "Product removed"}
             </span>
           </DemandDetailField>
           <DemandDetailField label="Size">{demand.size}</DemandDetailField>

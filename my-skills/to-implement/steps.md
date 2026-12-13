@@ -82,7 +82,7 @@
 **Research:** Drizzle `onConflictDoNothing()`, deterministic UUIDs for repeatable seeding.
 
 ## Step 10
-- [ ] **Title:** Update `AdminDemand` contract, UI fallback, and UUID validation
+- [x] **Title:** Update `AdminDemand` contract, UI fallback, and UUID validation
 
 **Concept:** Handling nullable `productId` after product deletion and validating UUIDs.
 
