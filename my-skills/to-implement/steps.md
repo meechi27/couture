@@ -46,7 +46,7 @@
 **Research:** Drizzle `pgTable`, `uuid`, `integer`, `timestamp` (`withTimezone`), SQL `check` constraints, and `index`.
 
 ## Step 6
-- [ ] **Title:** Define the `demands` table and relations in `src/db/schema.ts`
+- [x] **Title:** Define the `demands` table and relations in `src/db/schema.ts`
 
 **Concept:** Foreign key with `onDelete: "set null"` and historical `product_name` snapshot.
 

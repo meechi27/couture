@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
   check,
   index,
@@ -35,3 +35,42 @@ export const products = pgTable(
     index("products_category_idx").on(table.category),
   ],
 );
+
+export const demands = pgTable(
+  "demands",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    productId: uuid("product_id").references(() => products.id, {
+      onDelete: "set null",
+    }),
+    productName: text("product_name").notNull(),
+    customerName: text("customer_name").notNull(),
+    phone: text("phone").notNull(),
+    size: demandSizeEnum("size").notNull(),
+    measurements: text("measurements"),
+    notes: text("notes"),
+    status: demandStatusEnum("status").default("pending").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("demands_status_idx").on(table.status),
+    index("demands_created_at_idx").on(table.createdAt),
+    index("demands_product_id_idx").on(table.productId),
+  ],
+);
+
+export const productsRelations = relations(products, ({ many }) => ({
+  demands: many(demands),
+}));
+
+export const demandsRelations = relations(demands, ({ one }) => ({
+  product: one(products, {
+    fields: [demands.productId],
+    references: [products.id],
+  }),
+}));
