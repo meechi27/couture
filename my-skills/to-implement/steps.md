@@ -1,7 +1,7 @@
 # Steps
 
 ## Step 1
-- [ ] **Title:** Install Drizzle ORM, Drizzle Kit, and the PostgreSQL driver
+- [x] **Title:** Install Drizzle ORM, Drizzle Kit, and the PostgreSQL driver
 
 **Concept:** Database ORM, migration CLI, and PostgreSQL driver dependencies.
 
@@ -10,7 +10,7 @@
 **Research:** Drizzle ORM with `node-postgres` (`pg`) in Next.js.
 
 ## Step 2
-- [ ] **Title:** Add `DATABASE_URL` configuration and `.env.example`
+- [x] **Title:** Add `DATABASE_URL` configuration and `.env.example`
 
 **Concept:** Environment-based database connection configuration without committing secrets.
 
