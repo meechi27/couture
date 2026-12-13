@@ -1,56 +1,69 @@
 # Project Map
 
-**Scanned:** 2026-12-11
-**Skipped:** `.gitignore` entries, `.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.turbo`, `package-lock.json`, `tsconfig.tsbuildinfo`, `next-env.d.ts`, and binary/archive files (`.skill`).
+## Header
+
+- Scanned: 2026-12-13
+- Skipped: `.gitignore` entries, `.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.turbo`, `package-lock.json`, `tsconfig.tsbuildinfo`, `next-env.d.ts`, `.skill` archives
 
 ## Overview
 
-`couture` is a Next.js App Router web application built with React 19, TypeScript, and Tailwind CSS v4. It uses Zod for schema validation and Vitest for unit/render testing, with ESLint and Prettier for linting and formatting.
+- Project type: Couture web application with public catalog, demand form, and admin panel
+- Stack: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, Zod, Vitest, ESLint, Prettier
+
+## Where things live
+
+| To work on | Go to |
+| --- | --- |
+| App root layout and global styles | `src/app/layout.tsx` and `src/app/globals.css` |
+| Admin layout, sidebar, and navigation | `src/app/admin/layout.tsx` and `src/features/admin/admin-navigation.ts` |
+| Admin demand types and action contracts | `src/features/admin/admin-demand.types.ts` and `src/features/admin/admin-demand-action.types.ts` |
+| Admin demand in-memory server store | `src/features/admin/server/admin-demands-store.ts` |
+| Admin demand Server Actions | `src/features/admin/actions/manage-demands.ts` |
+| Admin demand filtering, mutations, and schemas | `src/features/admin/lib/` |
+| Admin demand UI, modal, and delete dialog | `src/features/admin/ui/` |
+| Admin products list and detail UI | `src/features/admin/ui/admin-products-list.tsx` and `src/features/admin/ui/admin-product-detail.tsx` |
+| Customer demand form and validation | `src/features/demand/ui/` and `src/features/demand/lib/demand-schema.ts` |
+| Customer demand submission Server Action | `src/features/demand/actions/submit-demand.ts` |
+| Product catalog data, filtering, and pagination | `src/features/products/mock-products.ts` and `src/features/products/lib/` |
+| Shared formatting and client error logging | `src/shared/lib/` |
+| Project specification | `spec/SPEC-front-end-scaffold.md` |
+| Implementation plan, steps, and review files | `my-skills/to-implement/` |
+
+## Entry points
+
+- Route `/` -> `src/app/page.tsx`
+- Route `/products` -> `src/app/products/page.tsx`
+- Route `/products/[id]` -> `src/app/products/[id]/page.tsx`
+- Route `/admin` -> `src/app/admin/page.tsx`
+- Route `/admin/demands` -> `src/app/admin/demands/page.tsx`
+- Route `/admin/products` -> `src/app/admin/products/page.tsx`
+- Route `/admin/products/[id]` -> `src/app/admin/products/[id]/page.tsx`
+- Command `npm run dev` -> Next.js development server
+- Command `npm run build` -> Next.js production build
+- Command `npm run start` -> Next.js production server
+- Command `npm run lint` -> ESLint check
+- Command `npm run format` -> Prettier write
+- Command `npm run format:check` -> Prettier check
+- Command `npm run test` -> Vitest runner
+
+## Conventions found
+
+- Feature-driven modules under `src/features/` with `ui/`, `lib/`, `actions/`, `server/`, `tests/`
+- Kebab-case file names across source and test files
+- Vitest tests (`*.test.ts`) live in feature `tests/` folders
+- Exception: `src/features/products/lib/find-product.test.ts` is co-located beside its module
+- Node-only Vitest environment using `renderToStaticMarkup` for component render tests
+- Validation enforced with Zod schemas at Server Action boundaries
 
 ## Structure
 
-- `.agents/skills/` — Local agent skill definitions (`my-build`, `my-map`, `my-plan`, `my-review`, `my-split`, `my-test`) and their pattern references.
-- `.opencode/commands/` — Command definitions mirroring the local skills.
-- `.freebuff/` — Freebuff project metadata (`project-id`, `.gitignore`).
-- `my-skills/` — Skill workspace containing `map.md`, `to-implement/` (`plan.md`, `steps.md`, `review.md`), and `_backup/` archives.
-- `spec/` — Project specification (`SPEC-front-end-scaffold.md`).
-- `src/app/` — Next.js App Router pages, layouts, and global styles.
-  - `src/app/admin/` — Admin section layout, dashboard index, `/admin/demands`, and `/admin/products` (including `[id]` detail and not-found).
-  - `src/app/products/` — Public products listing and `/products/[id]` detail pages.
-- `src/features/admin/` — Admin feature: demand types, navigation config, mock demands, `lib/` (demand filtering, mutations, selection), `ui/` (sidebars, header, products list/detail, demands list/filter/modal/delete-dialog/view, shared dialog focus & dismissal helpers), and `tests/`.
-- `src/features/demand/` — Customer demand submission feature: form/action types, server action (`actions/submit-demand.ts`), Zod schema and form helpers (`lib/`), form UI components (`ui/`), and `tests/`.
-- `src/features/products/` — Products catalog feature: product types, mock products, filtering/pagination/search helpers (`lib/`), search form (`ui/`), and `tests/`.
-- `src/shared/` — Cross-feature utilities (`lib/format-price.ts`, `lib/log-client-error.ts`) and `tests/`.
-- Root config files — `package.json`, `tsconfig.json`, `next.config.ts`, `vitest.config.ts`, `eslint.config.mjs`, `.prettierrc`, `.prettierignore`, `.editorconfig`, `.gitattributes`, `.gitignore`.
-
-## Entry Points
-
-- **App root:** `src/app/layout.tsx` and `src/app/page.tsx`
-- **Main routes:**
-  - `/` — Home page (`src/app/page.tsx`)
-  - `/products` and `/products/[id]` — Public product catalog and detail (`src/app/products/`)
-  - `/admin` — Admin home (`src/app/admin/page.tsx`)
-  - `/admin/demands` — Admin demands management (`src/app/admin/demands/page.tsx`)
-  - `/admin/products` and `/admin/products/[id]` — Admin products management (`src/app/admin/products/`)
-- **Main commands (`package.json`):**
-  - `npm run dev` — Start Next.js dev server
-  - `npm run build` / `npm run start` — Production build and server
-  - `npm run lint` — Run ESLint
-  - `npm run format` / `npm run format:check` — Run Prettier
-  - `npm run test` — Run Vitest
-
-## Where Things Live
-
-- **Routing & layouts:** `src/app/`
-- **Admin UI, mock demands, & client-side demand state:** `src/features/admin/`
-- **Demand form, validation schema, & server action:** `src/features/demand/`
-- **Product catalog, mock products, & filtering:** `src/features/products/`
-- **Shared helpers:** `src/shared/lib/`
-- **Specifications & implementation plans:** `spec/` and `my-skills/to-implement/`
-
-## Conventions Found
-
-- **Feature-driven organization:** Code is grouped under `src/features/<feature>/` with `ui/`, `lib/`, `actions/`, and `tests/` subdirectories.
-- **File naming:** Kebab-case for files (e.g., `admin-demands-list.tsx`, `demand-schema.ts`).
-- **Testing:** Vitest (`*.test.ts`), mostly placed in `src/features/<feature>/tests/` and `src/shared/tests/` (with `find-product.test.ts` co-located in `src/features/products/lib/`).
-- **Formatting & linting:** Prettier and ESLint (`eslint-config-next`, `eslint-config-prettier`).
+- `.agents/skills/` — Local agent skill definitions and pattern references
+- `.opencode/commands/` — Command wrappers mirroring local agent skills
+- `.freebuff/` — Freebuff project identifier and ignore rules
+- `my-skills/` — Skill workspace, project map, and `_backup/` archives
+- `spec/` — Front-end scaffold specification document
+- `src/app/` — Next.js App Router layouts and route segments
+- `src/features/admin/` — Admin panel domain, store, actions, UI, tests
+- `src/features/demand/` — Customer demand submission form, schema, action, tests
+- `src/features/products/` — Product catalog types, mock data, helpers, tests
+- `src/shared/` — Cross-feature helper utilities and unit tests
