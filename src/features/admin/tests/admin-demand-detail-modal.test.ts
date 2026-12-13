@@ -23,6 +23,7 @@ const detailedDemand: AdminDemand = {
 const sparseDemand: AdminDemand = {
   ...detailedDemand,
   id: "d-modal-2",
+  productId: null,
   measurements: undefined,
   notes: undefined,
 };
@@ -93,6 +94,14 @@ describe("AdminDemandDetailModal rendering", () => {
     expect(html.match(/Not provided/g)).toHaveLength(2);
     expect(html).toContain(">Measurements<");
     expect(html).toContain(">Notes<");
+  });
+
+  it("shows Product removed when productId is null", () => {
+    const html = renderModal(sparseDemand);
+
+    expect(html).toContain(">Classic Shirt 1<");
+    expect(html).toContain("Product removed");
+    expect(html).not.toContain("Product ID:");
   });
 
   it("renders nothing when no demand is selected", () => {

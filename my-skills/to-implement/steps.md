@@ -109,7 +109,7 @@
 **Research:** Async Server Components and Server Actions in Next.js App Router.
 
 ## Step 13
-- [ ] **Title:** Update unit tests for UUID validation, nullable `productId`, and async Drizzle store
+- [x] **Title:** Update unit tests for UUID validation, nullable `productId`, and async Drizzle store
 
 **Concept:** Isolating database client mocks and testing updated contracts in Vitest.
 
@@ -118,7 +118,7 @@
 **Research:** Mocking Drizzle query chains in Vitest.
 
 ## Step 14
-- [ ] **Title:** Verify the PostgreSQL-backed admin demands feature
+- [x] **Title:** Verify the PostgreSQL-backed admin demands feature
 
 **Concept:** Final verification of tests, lint, typecheck, and production build.
 

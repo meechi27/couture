@@ -1,8 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { mockDemands } from "@/features/admin/mock-demands";
 import { AdminDemandsView } from "@/features/admin/ui/admin-demands-view";
+
+vi.mock("@/features/admin/actions/manage-demands", () => ({
+  updateDemandStatusAction: vi.fn(),
+  deleteDemandAction: vi.fn(),
+}));
 
 function renderDemandsView(demands: typeof mockDemands): string {
   return renderToStaticMarkup(createElement(AdminDemandsView, { demands }));
