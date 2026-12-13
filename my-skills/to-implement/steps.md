@@ -37,7 +37,7 @@
 **Research:** Drizzle `pgEnum` with `as const` tuple arrays.
 
 ## Step 5
-- [ ] **Title:** Define the `products` table in `src/db/schema.ts`
+- [x] **Title:** Define the `products` table in `src/db/schema.ts`
 
 **Concept:** Normalized product catalog table with non-negative integer pricing.
 
