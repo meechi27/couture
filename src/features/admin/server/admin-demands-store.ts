@@ -1,57 +1,55 @@
+import { desc, eq } from "drizzle-orm";
+import { db } from "@/db";
+import { demands } from "@/db/schema";
 import type {
   AdminDemand,
   AdminDemandStatus,
 } from "@/features/admin/admin-demand.types";
-import {
-  removeDemand,
-  updateDemandStatus,
-} from "@/features/admin/lib/admin-demand-mutations";
-import { mockDemands } from "@/features/admin/mock-demands";
 
-const globalForAdminDemands = globalThis as typeof globalThis & {
-  __adminDemandsStore?: AdminDemand[];
-};
+type DemandRow = typeof demands.$inferSelect;
 
-function getAdminDemandsStore(): AdminDemand[] {
-  if (!globalForAdminDemands.__adminDemandsStore) {
-    globalForAdminDemands.__adminDemandsStore = mockDemands.map((demand) => ({
-      ...demand,
-    }));
-  }
-
-  return globalForAdminDemands.__adminDemandsStore;
+function mapDemandRowToAdminDemand(row: DemandRow): AdminDemand {
+  return {
+    id: row.id,
+    customerName: row.customerName,
+    phone: row.phone,
+    productId: row.productId,
+    productName: row.productName,
+    size: row.size,
+    measurements: row.measurements ?? undefined,
+    notes: row.notes ?? undefined,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+  };
 }
 
-export function listAdminDemands(): AdminDemand[] {
-  return getAdminDemandsStore().map((demand) => ({ ...demand }));
+export async function listAdminDemands(): Promise<AdminDemand[]> {
+  const rows = await db
+    .select()
+    .from(demands)
+    .orderBy(desc(demands.createdAt));
+
+  return rows.map(mapDemandRowToAdminDemand);
 }
 
-export function updateAdminDemandStatus(
+export async function updateAdminDemandStatus(
   demandId: string,
   status: AdminDemandStatus,
-): AdminDemand | null {
-  const store = getAdminDemandsStore();
-  const exists = store.some((demand) => demand.id === demandId);
+): Promise<AdminDemand | null> {
+  const [updatedRow] = await db
+    .update(demands)
+    .set({ status, updatedAt: new Date() })
+    .where(eq(demands.id, demandId))
+    .returning();
 
-  if (!exists) {
-    return null;
-  }
-
-  const nextStore = updateDemandStatus(store, demandId, status);
-  globalForAdminDemands.__adminDemandsStore = nextStore;
-
-  const updatedDemand = nextStore.find((demand) => demand.id === demandId);
-  return updatedDemand ? { ...updatedDemand } : null;
+  return updatedRow ? mapDemandRowToAdminDemand(updatedRow) : null;
 }
 
-export function deleteAdminDemand(demandId: string): boolean {
-  const store = getAdminDemandsStore();
-  const nextStore = removeDemand(store, demandId);
+export async function deleteAdminDemand(demandId: string): Promise<boolean> {
+  const deletedRows = await db
+    .delete(demands)
+    .where(eq(demands.id, demandId))
+    .returning({ id: demands.id });
 
-  if (nextStore.length === store.length) {
-    return false;
-  }
-
-  globalForAdminDemands.__adminDemandsStore = nextStore;
-  return true;
+  return deletedRows.length > 0;
 }

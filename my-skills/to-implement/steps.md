@@ -91,7 +91,7 @@
 **Research:** Zod `.uuid()` validation, nullable foreign keys in UI contracts.
 
 ## Step 11
-- [ ] **Title:** Replace the in-memory demands store with async Drizzle queries
+- [x] **Title:** Replace the in-memory demands store with async Drizzle queries
 
 **Concept:** Database-backed repository layer implementing the store contract.
 
