@@ -19,7 +19,7 @@
 **Research:** PostgreSQL connection URI format, Next.js `.env` loading rules.
 
 ## Step 3
-- [ ] **Title:** Configure Drizzle Kit in `drizzle.config.ts`
+- [x] **Title:** Configure Drizzle Kit in `drizzle.config.ts`
 
 **Concept:** Migration generator and schema introspection configuration.
 
