@@ -100,7 +100,7 @@
 **Research:** Drizzle `select`, `orderBy(desc(...))`, `update().set().where().returning()`, and `delete().where().returning()`.
 
 ## Step 12
-- [ ] **Title:** Update Server Actions and `/admin/demands` page for async store calls
+- [x] **Title:** Update Server Actions and `/admin/demands` page for async store calls
 
 **Concept:** Async Server Component data fetching and Server Action awaiting.
 

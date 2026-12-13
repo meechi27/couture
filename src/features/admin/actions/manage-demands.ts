@@ -27,7 +27,7 @@ export async function updateDemandStatusAction(
     };
   }
 
-  const updatedDemand = updateAdminDemandStatus(
+  const updatedDemand = await updateAdminDemandStatus(
     parsed.data.demandId,
     parsed.data.status,
   );
@@ -52,7 +52,7 @@ export async function deleteDemandAction(
     };
   }
 
-  const deleted = deleteAdminDemand(parsed.data.demandId);
+  const deleted = await deleteAdminDemand(parsed.data.demandId);
 
   if (!deleted) {
     return { ok: false, error: "Demand not found." };

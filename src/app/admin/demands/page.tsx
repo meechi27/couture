@@ -7,7 +7,7 @@ export const instant = false;
 
 export default async function AdminDemandsPage() {
   await connection();
-  const demands = listAdminDemands();
+  const demands = await listAdminDemands();
 
   return (
     <>
