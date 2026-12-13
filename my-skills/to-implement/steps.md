@@ -28,7 +28,7 @@
 **Research:** `drizzle.config.ts` options (`defineConfig`, `dialect`, `schema`, `out`).
 
 ## Step 4
-- [ ] **Title:** Define `demand_status` and `demand_size` PostgreSQL enums
+- [x] **Title:** Define `demand_status` and `demand_size` PostgreSQL enums
 
 **Concept:** Database-level enum types shared with TypeScript domain constants.
 
