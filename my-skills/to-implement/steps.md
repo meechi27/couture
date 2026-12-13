@@ -73,7 +73,7 @@
 **Research:** `drizzle-kit generate` vs `drizzle-kit migrate` workflow.
 
 ## Step 9
-- [ ] **Title:** Create the idempotent database seed script
+- [x] **Title:** Create the idempotent database seed script
 
 **Concept:** Repeatable initial data population for `products` and `demands`.
 
