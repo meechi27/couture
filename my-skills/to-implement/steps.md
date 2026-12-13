@@ -55,7 +55,7 @@
 **Research:** Drizzle foreign key `references` (`onDelete: "set null"`), `relations` helper, composite or single-column indexes.
 
 ## Step 7
-- [ ] **Title:** Create the `globalThis`-cached Drizzle database client
+- [x] **Title:** Create the `globalThis`-cached Drizzle database client
 
 **Concept:** Singleton PostgreSQL connection pool surviving Next.js dev hot reloads.
 
