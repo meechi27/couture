@@ -64,7 +64,7 @@
 **Research:** `pg.Pool` with `globalThis` caching in Next.js App Router.
 
 ## Step 8
-- [ ] **Title:** Generate and apply the initial PostgreSQL migration
+- [x] **Title:** Generate and apply the initial PostgreSQL migration
 
 **Concept:** Versioned SQL schema migrations via Drizzle Kit.
 
