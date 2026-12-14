@@ -37,7 +37,7 @@
 **Research:** none
 
 ## Step 5
-- [ ] **Title:** Create the `AdminProductsView` client container
+- [x] **Title:** Create the `AdminProductsView` client container
 
 **Concept:** Minimal Client Component boundary for local product modal state.
 
