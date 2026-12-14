@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { formatPrice } from "@/shared/lib/format-price";
 import type { Product } from "@/features/products/product.types";
 
 interface AdminProductsListProps {
   products: readonly Product[];
+  onViewProduct: (product: Product) => void;
 }
 
 export function isAdminProductsListEmpty(
@@ -12,7 +12,10 @@ export function isAdminProductsListEmpty(
   return products.length === 0;
 }
 
-export function AdminProductsList({ products }: AdminProductsListProps) {
+export function AdminProductsList({
+  products,
+  onViewProduct,
+}: AdminProductsListProps) {
   if (isAdminProductsListEmpty(products)) {
     return (
       <section className="rounded-lg border border-neutral-200 bg-white px-6 py-12 text-center">
@@ -67,12 +70,13 @@ export function AdminProductsList({ products }: AdminProductsListProps) {
               {formatPrice(product.price)}
             </p>
 
-            <Link
-              href={`/admin/products/${product.id}`}
+            <button
+              type="button"
+              onClick={() => onViewProduct(product)}
               className="inline-flex min-h-10 items-center justify-center rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 md:justify-self-end"
             >
               View
-            </Link>
+            </button>
           </article>
         ))}
       </div>

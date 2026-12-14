@@ -28,7 +28,7 @@
 **Research:** none
 
 ## Step 4
-- [ ] **Title:** Replace the View link with a button callback in `AdminProductsList`
+- [x] **Title:** Replace the View link with a button callback in `AdminProductsList`
 
 **Concept:** Lifting product selection from a presentational list to its parent.
 
