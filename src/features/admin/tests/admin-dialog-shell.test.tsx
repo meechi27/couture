@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AdminDialogShell } from "@/features/admin/ui/admin-dialog-shell";
 
@@ -16,18 +15,16 @@ function renderShell({
   panelClassName?: string;
 }): string {
   return renderToStaticMarkup(
-    createElement(
-      AdminDialogShell,
-      {
-        isOpen,
-        role,
-        labelledBy: SHELL_TITLE_ID,
-        describedBy: SHELL_DESCRIPTION_ID,
-        onClose: () => undefined,
-        panelClassName,
-      },
-      createElement("p", null, "Shell content"),
-    ),
+    <AdminDialogShell
+      isOpen={isOpen}
+      role={role}
+      labelledBy={SHELL_TITLE_ID}
+      describedBy={SHELL_DESCRIPTION_ID}
+      onClose={() => undefined}
+      panelClassName={panelClassName}
+    >
+      <p>Shell content</p>
+    </AdminDialogShell>,
   );
 }
 
