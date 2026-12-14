@@ -1,12 +1,12 @@
 import { AdminPageHeader } from "@/features/admin/ui/admin-page-header";
-import { AdminProductsList } from "@/features/admin/ui/admin-products-list";
+import { AdminProductsView } from "@/features/admin/ui/admin-products-view";
 import { mockProducts } from "@/features/products/mock-products";
 
 export default function AdminProductsPage() {
   return (
     <>
       <AdminPageHeader title="Products" />
-      <AdminProductsList products={mockProducts} />
+      <AdminProductsView products={mockProducts} />
     </>
   );
 }

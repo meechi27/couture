@@ -46,7 +46,7 @@
 **Research:** Next.js App Router Server vs. Client Component boundaries.
 
 ## Step 6
-- [ ] **Title:** Render `AdminProductsView` in `/admin/products`
+- [x] **Title:** Render `AdminProductsView` in `/admin/products`
 
 **Concept:** Connecting the Server Component route entry to the client container.
 
