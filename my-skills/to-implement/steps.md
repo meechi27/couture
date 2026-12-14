@@ -10,7 +10,7 @@
 **Research:** WAI-ARIA dialog vs. alertdialog roles, composition patterns for shared dialog shells (children plus slots vs. compound components), focus management when the initial-focus control lives in consumer markup.
 
 ## Step 2
-- [ ] **Title:** Migrate both demand dialogs onto the shell
+- [x] **Title:** Migrate both demand dialogs onto the shell
 
 **Concept:** Proving the extraction is behavior-preserving before any product code depends on it.
 
@@ -19,7 +19,7 @@
 **Research:** none
 
 ## Step 3
-- [ ] **Title:** Create `AdminProductDetailModal` on the shared shell
+- [x] **Title:** Create `AdminProductDetailModal` on the shared shell
 
 **Concept:** Thin product-specific dialog content built on the existing modal mechanics.
 
