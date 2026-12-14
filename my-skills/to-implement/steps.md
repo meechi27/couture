@@ -55,7 +55,7 @@
 **Research:** none
 
 ## Step 7
-- [ ] **Title:** Update and add unit tests for shell, products list, modal, and view
+- [x] **Title:** Update and add unit tests for shell, products list, modal, and view
 
 **Concept:** Server-render coverage for the shell contract and the product modal open/closed states.
 

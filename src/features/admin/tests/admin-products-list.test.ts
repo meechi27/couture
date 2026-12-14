@@ -28,25 +28,34 @@ describe("isAdminProductsListEmpty", () => {
 describe("AdminProductsList rendering states", () => {
   it("renders empty state placeholder when no products exist", () => {
     const html = renderToStaticMarkup(
-      createElement(AdminProductsList, { products: [] }),
+      createElement(AdminProductsList, {
+        products: [],
+        onViewProduct: () => undefined,
+      }),
     );
 
     expect(html).toContain("No products found");
-    expect(html).toContain("Products will appear here once they are available.");
+    expect(html).toContain(
+      "Products will appear here once they are available.",
+    );
     expect(html).not.toContain('aria-label="Product list"');
   });
 
-  it("renders populated product list with headers, cards, and detail links", () => {
+  it("renders populated product list with headers, cards, and View buttons", () => {
     const html = renderToStaticMarkup(
-      createElement(AdminProductsList, { products: [sampleProduct] }),
+      createElement(AdminProductsList, {
+        products: [sampleProduct],
+        onViewProduct: () => undefined,
+      }),
     );
 
     expect(html).toContain('aria-label="Product list"');
     expect(html).toContain("Tailored Linen Blazer");
     expect(html).toContain("Outerwear");
     expect(html).toContain("249,50\u00a0DA");
-    expect(html).toContain('href="/admin/products/test-1"');
-    expect(html).toContain("View");
+    expect(html).toContain("<button");
+    expect(html).toContain(">View</button>");
+    expect(html).not.toContain('href="/admin/products/test-1"');
     expect(html).not.toContain("No products found");
   });
 });
@@ -64,4 +73,3 @@ describe("AdminProductDetail rendering", () => {
     expect(html).toContain("249,50\u00a0DA");
   });
 });
-
