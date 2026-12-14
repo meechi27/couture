@@ -2,22 +2,27 @@
 
 ## Header
 
-- Scanned: 2026-12-13
-- Skipped: `.gitignore` entries, `.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.turbo`, `package-lock.json`, `tsconfig.tsbuildinfo`, `next-env.d.ts`, `.skill` archives
+- Scanned: 2026-12-14
+- Skipped: `.gitignore` entries (including `.env`), `.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.turbo`, `package-lock.json`, `tsconfig.tsbuildinfo`, `next-env.d.ts`, `.skill` archives
 
 ## Overview
 
 - Project type: Couture web application with public catalog, demand form, and admin panel
-- Stack: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, Zod, Vitest, ESLint, Prettier
+- Stack: Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, Drizzle ORM, PostgreSQL, Zod, Vitest, ESLint, Prettier
 
 ## Where things live
 
 | To work on | Go to |
 | --- | --- |
 | App root layout and global styles | `src/app/layout.tsx` and `src/app/globals.css` |
+| Database client and connection pool | `src/db/index.ts` |
+| Database tables, enums, and relations | `src/db/schema.ts` |
+| Database seed script | `src/db/seed.ts` |
+| Drizzle Kit config and SQL migrations | `drizzle.config.ts` and `drizzle/` |
+| Environment variable template | `.env.example` |
 | Admin layout, sidebar, and navigation | `src/app/admin/layout.tsx` and `src/features/admin/admin-navigation.ts` |
 | Admin demand types and action contracts | `src/features/admin/admin-demand.types.ts` and `src/features/admin/admin-demand-action.types.ts` |
-| Admin demand in-memory server store | `src/features/admin/server/admin-demands-store.ts` |
+| Admin demand PostgreSQL store | `src/features/admin/server/admin-demands-store.ts` |
 | Admin demand Server Actions | `src/features/admin/actions/manage-demands.ts` |
 | Admin demand filtering, mutations, and schemas | `src/features/admin/lib/` |
 | Admin demand UI, modal, and delete dialog | `src/features/admin/ui/` |
@@ -45,6 +50,9 @@
 - Command `npm run format` -> Prettier write
 - Command `npm run format:check` -> Prettier check
 - Command `npm run test` -> Vitest runner
+- Command `npm run db:generate` -> Drizzle SQL migration generator
+- Command `npm run db:migrate` -> Apply Drizzle migrations to PostgreSQL
+- Command `npm run db:seed` -> Idempotent database seed script
 
 ## Conventions found
 
@@ -54,15 +62,18 @@
 - Exception: `src/features/products/lib/find-product.test.ts` is co-located beside its module
 - Node-only Vitest environment using `renderToStaticMarkup` for component render tests
 - Validation enforced with Zod schemas at Server Action boundaries
+- Next.js `cacheComponents: true` uses `connection()` and `instant = false` for dynamic routes
 
 ## Structure
 
 - `.agents/skills/` — Local agent skill definitions and pattern references
 - `.opencode/commands/` — Command wrappers mirroring local agent skills
 - `.freebuff/` — Freebuff project identifier and ignore rules
+- `drizzle/` — Generated PostgreSQL migration files and metadata
 - `my-skills/` — Skill workspace, project map, and `_backup/` archives
 - `spec/` — Front-end scaffold specification document
 - `src/app/` — Next.js App Router layouts and route segments
+- `src/db/` — PostgreSQL connection, Drizzle schema, and seed
 - `src/features/admin/` — Admin panel domain, store, actions, UI, tests
 - `src/features/demand/` — Customer demand submission form, schema, action, tests
 - `src/features/products/` — Product catalog types, mock data, helpers, tests
