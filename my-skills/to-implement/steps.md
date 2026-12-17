@@ -82,3 +82,14 @@
 **How to do it:** In `src/features/admin/ui/admin-products-view.tsx` inside `syncSelectionFromUrl`, wrap `decodeURIComponent` in a `try/catch` so malformed percent-encoded path segments resolve `productId` to `null` (clearing selection) instead of throwing `URIError`. Run ESLint, Prettier check on touched files, and Vitest to confirm everything passes.
 
 **Research:** `decodeURIComponent` `URIError` edge cases in browser history listeners.
+
+**Round 2**
+
+## Step 10
+- [x] **Title:** Re-apply `try/catch` guard around `decodeURIComponent` in `AdminProductsView`
+
+**Concept:** Safe URL segment decoding inside a `popstate` browser history listener.
+
+**How to do it:** In `src/features/admin/ui/admin-products-view.tsx` inside `syncSelectionFromUrl`, wrap `decodeURIComponent(match[1])` in a `try/catch` so malformed percent-encoded path segments resolve `productId` to `null` instead of throwing `URIError`. Run ESLint, Prettier check on `src/features/admin/ui/admin-products-view.tsx`, and Vitest to confirm everything passes.
+
+**Research:** `decodeURIComponent` `URIError` edge cases in browser history listeners.
