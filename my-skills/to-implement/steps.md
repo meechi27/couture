@@ -8,7 +8,7 @@
 **Research:** Drizzle ORM `desc()` multi-column ordering and `$inferSelect` row inference.
 
 ## Step 2
-- [ ] **Title:** Add UUID-guarded single-product lookup to the admin products store
+- [x] **Title:** Add UUID-guarded single-product lookup to the admin products store
 
 **Concept:** Boundary identifier validation before executing a PostgreSQL UUID query.
 
