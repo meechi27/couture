@@ -44,7 +44,7 @@
 **Research:** Next.js App Router `notFound()` behavior in dynamic Server Components.
 
 ## Step 6
-- [ ] **Title:** Add unit tests for `admin-products-store`
+- [x] **Title:** Add unit tests for `admin-products-store`
 
 **Concept:** Unit testing database store ordering, mapping, and invalid-UUID short-circuiting.
 
@@ -53,7 +53,7 @@
 **Research:** none
 
 ## Step 7
-- [ ] **Title:** Add component tests for `AdminProductsView` URL-synced modal and verify checks
+- [x] **Title:** Add component tests for `AdminProductsView` URL-synced modal and verify checks
 
 **Concept:** Verifying initial modal rendering, URL synchronization, and repository quality gates.
 

@@ -53,4 +53,19 @@ describe("AdminProductsView rendering", () => {
     expect(html.match(/>View<\/button>/g)).toHaveLength(2);
     expect(html).not.toContain('role="dialog"');
   });
+
+  it("renders the detail modal open when initialSelectedProduct is provided", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminProductsView, {
+        products: [sampleProduct, secondProduct],
+        initialSelectedProduct: secondProduct,
+      }),
+    );
+
+    expect(html).toContain('role="dialog"');
+    expect(html).toContain("Product details");
+    expect(html).toContain("Product Silk Evening Dress in Dresses.");
+    expect(html).toContain("test-2");
+    expect(html).toContain("Close product details");
+  });
 });

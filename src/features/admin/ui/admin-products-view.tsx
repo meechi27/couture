@@ -24,7 +24,10 @@ export function AdminProductsView({
   const openProductDetail = useCallback((product: Product) => {
     setSelectedProduct(product);
     const nextPath = `${ADMIN_PRODUCTS_PATH}/${encodeURIComponent(product.id)}`;
-    if (typeof window !== "undefined" && window.location.pathname !== nextPath) {
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname !== nextPath
+    ) {
       window.history.pushState(null, "", nextPath);
     }
   }, []);
