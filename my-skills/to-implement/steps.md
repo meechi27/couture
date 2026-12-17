@@ -17,7 +17,7 @@
 **Research:** Zod v4 UUID validation (`z.uuid()`) and PostgreSQL `uuid` invalid-input error prevention.
 
 ## Step 3
-- [ ] **Title:** Support pre-selected product and URL history sync in `AdminProductsView`
+- [x] **Title:** Support pre-selected product and URL history sync in `AdminProductsView`
 
 **Concept:** Synchronizing client modal state with browser history (`pushState` and `popstate`).
 
