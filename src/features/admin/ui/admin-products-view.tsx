@@ -47,7 +47,14 @@ export function AdminProductsView({
       const match = /^\/admin\/products\/([^/]+)$/.exec(
         window.location.pathname,
       );
-      const productId = match ? decodeURIComponent(match[1]) : null;
+      let productId: string | null = null;
+      if (match) {
+        try {
+          productId = decodeURIComponent(match[1]);
+        } catch {
+          productId = null;
+        }
+      }
 
       setSelectedProduct(
         productId

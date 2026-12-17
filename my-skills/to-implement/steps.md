@@ -75,7 +75,7 @@
 **Research:** Dead code elimination and component deprecation checks in Next.js App Router projects.
 
 ## Step 9
-- [ ] **Title:** Guard `decodeURIComponent` against `URIError` in `AdminProductsView`
+- [x] **Title:** Guard `decodeURIComponent` against `URIError` in `AdminProductsView`
 
 **Concept:** Safe URL segment decoding inside a `popstate` browser history listener.
 
