@@ -12,9 +12,6 @@ interface AdminDemandDeleteDialogProps {
   onCancel: () => void;
 }
 
-const DELETE_DIALOG_TITLE_ID = "admin-demand-delete-title";
-const DELETE_DIALOG_DESCRIPTION_ID = "admin-demand-delete-description";
-
 export function AdminDemandDeleteDialog({
   demand,
   isPending = false,
@@ -27,8 +24,8 @@ export function AdminDemandDeleteDialog({
     <AdminDialogShell
       isOpen={demand !== null}
       role="alertdialog"
-      labelledBy={DELETE_DIALOG_TITLE_ID}
-      describedBy={DELETE_DIALOG_DESCRIPTION_ID}
+      labelledBy="admin-demand-delete-title"
+      describedBy="admin-demand-delete-description"
       onClose={onCancel}
       initialFocusRef={cancelButtonRef}
       panelClassName="max-w-md"
@@ -36,13 +33,13 @@ export function AdminDemandDeleteDialog({
       {demand ? (
         <>
           <h2
-            id={DELETE_DIALOG_TITLE_ID}
+            id="admin-demand-delete-title"
             className="text-lg font-semibold text-neutral-950"
           >
             Delete demand
           </h2>
           <p
-            id={DELETE_DIALOG_DESCRIPTION_ID}
+            id="admin-demand-delete-description"
             className="mt-2 text-sm text-neutral-600"
           >
             Delete demand {demand.id} from {demand.customerName}? This action

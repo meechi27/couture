@@ -9,8 +9,6 @@ const DEMAND_STATUS_FILTERS: readonly AdminDemandStatusFilter[] = [
   ...ADMIN_DEMAND_STATUSES,
 ];
 
-const ALL_DEMAND_STATUS_FILTER_LABEL = "All";
-
 interface AdminDemandsFilterBarProps {
   searchQuery: string;
   onSearchQueryChange: (searchQuery: string) => void;
@@ -64,9 +62,7 @@ export function AdminDemandsFilterBar({
                     : "min-h-10 rounded-md border border-neutral-300 px-4 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
                 }
               >
-                {status === "all"
-                  ? ALL_DEMAND_STATUS_FILTER_LABEL
-                  : DEMAND_STATUS_LABELS[status]}
+                {status === "all" ? "All" : DEMAND_STATUS_LABELS[status]}
               </button>
             ))}
           </div>

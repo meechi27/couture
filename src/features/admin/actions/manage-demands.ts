@@ -12,8 +12,6 @@ import {
   updateAdminDemandStatus,
 } from "@/features/admin/server/admin-demands-store";
 
-const ADMIN_DEMANDS_PATH = "/admin/demands";
-
 export async function updateDemandStatusAction(
   demandId: string,
   status: AdminDemandStatus,
@@ -36,7 +34,7 @@ export async function updateDemandStatusAction(
     return { ok: false, error: "Demand not found." };
   }
 
-  revalidatePath(ADMIN_DEMANDS_PATH);
+  revalidatePath("/admin/demands");
   return { ok: true, demand: updatedDemand };
 }
 
@@ -58,6 +56,6 @@ export async function deleteDemandAction(
     return { ok: false, error: "Demand not found." };
   }
 
-  revalidatePath(ADMIN_DEMANDS_PATH);
+  revalidatePath("/admin/demands");
   return { ok: true };
 }

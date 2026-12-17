@@ -19,7 +19,7 @@
 **Research:** none
 
 ## Step 3
-- [ ] **Title:** Inline single-use constants and remove unused `DEMAND_ACTION_NOOP`
+- [x] **Title:** Inline single-use constants and remove unused `DEMAND_ACTION_NOOP`
 
 **Concept:** Keeping obvious single-use literals inline instead of over-constanted.
 

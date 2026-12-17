@@ -15,24 +15,13 @@ const DEMAND_STATUS_BADGE_CLASSES: Record<AdminDemandStatus, string> = {
   completed: "border-neutral-200 bg-neutral-100 text-neutral-700",
 };
 
-const DEMAND_TIMESTAMP_LOCALE = "en-GB";
-const DEMAND_TIMESTAMP_TIME_ZONE = "UTC";
-
 // The fixed locale and UTC time zone keep timestamp text identical for every
 // admin. This is deliberate.
-const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat(
-  DEMAND_TIMESTAMP_LOCALE,
-  {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: DEMAND_TIMESTAMP_TIME_ZONE,
-  },
-);
-
-export const DEMAND_ACTION_NOOP = () => undefined;
-
-const DEMAND_FIELD_EMPTY_VALUE = "Not provided";
-const DEMAND_TIMESTAMP_FALLBACK_VALUE = "Invalid date";
+const DEMAND_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
 
 export function formatOptionalDemandFieldValue(
   value: string | undefined,
@@ -41,14 +30,14 @@ export function formatOptionalDemandFieldValue(
     return value;
   }
 
-  return DEMAND_FIELD_EMPTY_VALUE;
+  return "Not provided";
 }
 
 export function formatDemandTimestamp(createdAt: string): string {
   const parsedDate = new Date(createdAt);
 
   if (Number.isNaN(parsedDate.getTime())) {
-    return DEMAND_TIMESTAMP_FALLBACK_VALUE;
+    return "Invalid date";
   }
 
   return DEMAND_TIMESTAMP_FORMATTER.format(parsedDate);
