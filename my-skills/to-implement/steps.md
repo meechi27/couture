@@ -55,7 +55,7 @@
 **Research:** none
 
 ## Step 7
-- [ ] **Title:** Remove superseded detail modal and micro-wrapper files
+- [x] **Title:** Remove superseded detail modal and micro-wrapper files
 
 **Concept:** Cleaning up obsolete wrapper components after migration.
 
