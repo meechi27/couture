@@ -6,17 +6,11 @@ interface AdminProductsListProps {
   onViewProduct: (product: Product) => void;
 }
 
-export function isAdminProductsListEmpty(
-  products: readonly Product[],
-): boolean {
-  return products.length === 0;
-}
-
 export function AdminProductsList({
   products,
   onViewProduct,
 }: AdminProductsListProps) {
-  if (isAdminProductsListEmpty(products)) {
+  if (products.length === 0) {
     return (
       <section className="rounded-lg border border-neutral-200 bg-white px-6 py-12 text-center">
         <h2 className="font-semibold text-neutral-950">No products found</h2>

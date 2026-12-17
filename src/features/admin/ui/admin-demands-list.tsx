@@ -19,12 +19,6 @@ interface AdminDemandsListProps {
 const DEMAND_LIST_GRID_CLASSES =
   "xl:grid-cols-[minmax(11rem,1.4fr)_minmax(11rem,1.4fr)_7rem_10rem_minmax(13rem,auto)]";
 
-export function isAdminDemandsListEmpty(
-  demands: readonly AdminDemand[],
-): boolean {
-  return demands.length === 0;
-}
-
 function DemandField({
   label,
   children,
@@ -51,7 +45,7 @@ export function AdminDemandsList({
   onCompleteDemand,
   onDeleteDemand,
 }: AdminDemandsListProps) {
-  if (isAdminDemandsListEmpty(demands)) {
+  if (demands.length === 0) {
     return (
       <section className="rounded-lg border border-neutral-200 bg-white px-6 py-12 text-center">
         <h2 className="font-semibold text-neutral-950">No demands found</h2>

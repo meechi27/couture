@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import {
-  AdminProductsList,
-  isAdminProductsListEmpty,
-} from "@/features/admin/ui/admin-products-list";
+import { AdminProductsList } from "@/features/admin/ui/admin-products-list";
 import { AdminProductDetail } from "@/features/admin/ui/admin-product-detail";
 import type { Product } from "@/features/products/product.types";
 
@@ -14,16 +11,6 @@ const sampleProduct: Product = {
   category: "Outerwear",
   price: 249.5,
 };
-
-describe("isAdminProductsListEmpty", () => {
-  it("evaluates true when the product list is empty", () => {
-    expect(isAdminProductsListEmpty([])).toBe(true);
-  });
-
-  it("evaluates false when the product list contains items", () => {
-    expect(isAdminProductsListEmpty([sampleProduct])).toBe(false);
-  });
-});
 
 describe("AdminProductsList rendering states", () => {
   it("renders empty state placeholder when no products exist", () => {

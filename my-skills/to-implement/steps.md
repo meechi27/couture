@@ -10,7 +10,7 @@
 **Research:** none
 
 ## Step 2
-- [ ] **Title:** Inline empty-list checks in `AdminDemandsList` and `AdminProductsList`
+- [x] **Title:** Inline empty-list checks in `AdminDemandsList` and `AdminProductsList`
 
 **Concept:** Replacing trivial one-line wrappers with direct expressions.
 

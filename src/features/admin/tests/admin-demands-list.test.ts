@@ -5,10 +5,7 @@ import type {
   AdminDemand,
   AdminDemandStatus,
 } from "@/features/admin/admin-demand.types";
-import {
-  AdminDemandsList,
-  isAdminDemandsListEmpty,
-} from "@/features/admin/ui/admin-demands-list";
+import { AdminDemandsList } from "@/features/admin/ui/admin-demands-list";
 import {
   formatDemandTimestamp,
   formatOptionalDemandFieldValue,
@@ -50,16 +47,6 @@ function renderDemandsList(demands: readonly AdminDemand[]): string {
     }),
   );
 }
-
-describe("isAdminDemandsListEmpty", () => {
-  it("evaluates true when the demand list is empty", () => {
-    expect(isAdminDemandsListEmpty([])).toBe(true);
-  });
-
-  it("evaluates false when the demand list contains items", () => {
-    expect(isAdminDemandsListEmpty([sampleDemand])).toBe(false);
-  });
-});
 
 describe("formatDemandTimestamp", () => {
   it("formats the created timestamp in UTC", () => {
