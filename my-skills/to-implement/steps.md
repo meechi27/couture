@@ -37,7 +37,7 @@
 **Research:** Rule of Three and avoiding premature abstraction.
 
 ## Step 5
-- [ ] **Title:** Migrate `AdminDemandsView` to `AdminDetailModal` and inline single-use constants
+- [x] **Title:** Migrate `AdminDemandsView` to `AdminDetailModal` and inline single-use constants
 
 **Concept:** Direct modal usage and removing intermediate demand modal layer.
 

@@ -18,17 +18,19 @@ import {
   type AdminDemandStatusFilter,
 } from "@/features/admin/lib/filter-demands";
 import { AdminDemandDeleteDialog } from "@/features/admin/ui/admin-demand-delete-dialog";
-import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
+import {
+  DemandActionButton,
+  DemandStatusBadge,
+  formatDemandTimestamp,
+  formatOptionalDemandFieldValue,
+} from "@/features/admin/ui/admin-demand-ui";
 import { AdminDemandsFilterBar } from "@/features/admin/ui/admin-demands-filter-bar";
 import { AdminDemandsList } from "@/features/admin/ui/admin-demands-list";
+import { AdminDetailModal } from "@/features/admin/ui/admin-detail-modal";
 
 interface AdminDemandsViewProps {
   demands: readonly AdminDemand[];
 }
-
-const DEFAULT_DEMAND_STATUS_FILTER: AdminDemandStatusFilter = "all";
-const UNEXPECTED_ACTION_ERROR =
-  "Unable to complete the action. Please try again.";
 
 export function AdminDemandsView({
   demands: initialDemands,
@@ -38,7 +40,7 @@ export function AdminDemandsView({
   ]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeStatusFilter, setActiveStatusFilter] =
-    useState<AdminDemandStatusFilter>(DEFAULT_DEMAND_STATUS_FILTER);
+    useState<AdminDemandStatusFilter>("all");
   const [selectedDemandId, setSelectedDemandId] = useState<string | null>(null);
   const [pendingDeleteDemand, setPendingDeleteDemand] =
     useState<AdminDemand | null>(null);
@@ -77,7 +79,7 @@ export function AdminDemandsView({
             updateDemandStatus(currentDemands, demand.id, status),
           );
         } catch {
-          setActionError(UNEXPECTED_ACTION_ERROR);
+          setActionError("Unable to complete the action. Please try again.");
         }
       });
     },
@@ -128,7 +130,7 @@ export function AdminDemandsView({
         );
       } catch {
         setPendingDeleteDemand(null);
-        setActionError(UNEXPECTED_ACTION_ERROR);
+        setActionError("Unable to complete the action. Please try again.");
       }
     });
   }, []);
@@ -166,14 +168,85 @@ export function AdminDemandsView({
         onCompleteDemand={completeDemand}
         onDeleteDemand={setPendingDeleteDemand}
       />
-      <AdminDemandDetailModal
-        demand={selectedDemand}
-        isPending={isPending}
+      <AdminDetailModal
+        isOpen={selectedDemand !== null}
+        title="Demand details"
+        subtitle={selectedDemand?.id}
+        description={
+          selectedDemand
+            ? `Demand ${selectedDemand.id} from ${selectedDemand.customerName} for ${selectedDemand.productName}.`
+            : ""
+        }
+        closeLabel="Close demand details"
         onClose={closeDemandDetail}
-        onApproveDemand={approveDemand}
-        onRejectDemand={rejectDemand}
-        onCompleteDemand={completeDemand}
-        onDeleteDemand={setPendingDeleteDemand}
+        fields={
+          selectedDemand
+            ? [
+                { label: "Customer", value: selectedDemand.customerName },
+                { label: "Phone", value: selectedDemand.phone },
+                {
+                  label: "Product",
+                  value: (
+                    <>
+                      <span className="font-medium text-neutral-950">
+                        {selectedDemand.productName}
+                      </span>
+                      <span className="mt-1 block text-xs text-neutral-500">
+                        {selectedDemand.productId
+                          ? `Product ID: ${selectedDemand.productId}`
+                          : "Product removed"}
+                      </span>
+                    </>
+                  ),
+                },
+                { label: "Size", value: selectedDemand.size },
+                {
+                  label: "Measurements",
+                  value: formatOptionalDemandFieldValue(
+                    selectedDemand.measurements,
+                  ),
+                },
+                {
+                  label: "Notes",
+                  value: formatOptionalDemandFieldValue(selectedDemand.notes),
+                },
+                {
+                  label: "Status",
+                  value: <DemandStatusBadge status={selectedDemand.status} />,
+                },
+                {
+                  label: "Created",
+                  value: formatDemandTimestamp(selectedDemand.createdAt),
+                },
+              ]
+            : []
+        }
+        footer={
+          selectedDemand ? (
+            <>
+              <DemandActionButton
+                label="Approve"
+                disabled={isPending}
+                onClick={() => approveDemand(selectedDemand)}
+              />
+              <DemandActionButton
+                label="Reject"
+                disabled={isPending}
+                onClick={() => rejectDemand(selectedDemand)}
+              />
+              <DemandActionButton
+                label="Complete"
+                disabled={isPending}
+                onClick={() => completeDemand(selectedDemand)}
+              />
+              <DemandActionButton
+                label="Delete"
+                disabled={isPending}
+                onClick={() => setPendingDeleteDemand(selectedDemand)}
+              />
+            </>
+          ) : null
+        }
       />
       <AdminDemandDeleteDialog
         demand={pendingDeleteDemand}
