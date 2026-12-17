@@ -2,7 +2,7 @@
 
 ## Header
 
-- Scanned: 2026-12-14
+- Scanned: 2026-12-17
 - Skipped: `.gitignore` entries (including `.env`), `.git`, `node_modules`, `.next`, `dist`, `build`, `coverage`, `.turbo`, `package-lock.json`, `tsconfig.tsbuildinfo`, `next-env.d.ts`, `.skill` archives
 
 ## Overview
@@ -26,7 +26,8 @@
 | Admin demand Server Actions | `src/features/admin/actions/manage-demands.ts` |
 | Admin demand filtering, mutations, and schemas | `src/features/admin/lib/` |
 | Admin demand UI, modal, and delete dialog | `src/features/admin/ui/` |
-| Admin products list and detail UI | `src/features/admin/ui/admin-products-list.tsx` and `src/features/admin/ui/admin-product-detail.tsx` |
+| Shared admin dialog shell, focus, and dismissal helpers | `src/features/admin/ui/admin-dialog-shell.tsx`, `src/features/admin/ui/use-admin-dialog-focus.ts`, and `src/features/admin/ui/admin-dialog-dismissal.ts` |
+| Admin products list, view, modal, and detail UI | `src/features/admin/ui/admin-products-list.tsx`, `src/features/admin/ui/admin-products-view.tsx`, `src/features/admin/ui/admin-product-detail-modal.tsx`, and `src/features/admin/ui/admin-product-detail.tsx` |
 | Customer demand form and validation | `src/features/demand/ui/` and `src/features/demand/lib/demand-schema.ts` |
 | Customer demand submission Server Action | `src/features/demand/actions/submit-demand.ts` |
 | Product catalog data, filtering, and pagination | `src/features/products/mock-products.ts` and `src/features/products/lib/` |
@@ -58,7 +59,7 @@
 
 - Feature-driven modules under `src/features/` with `ui/`, `lib/`, `actions/`, `server/`, `tests/`
 - Kebab-case file names across source and test files
-- Vitest tests (`*.test.ts`) live in feature `tests/` folders
+- Vitest tests (`*.test.ts` / `*.test.tsx`) live in feature `tests/` folders
 - Exception: `src/features/products/lib/find-product.test.ts` is co-located beside its module
 - Node-only Vitest environment using `renderToStaticMarkup` for component render tests
 - Validation enforced with Zod schemas at Server Action boundaries
