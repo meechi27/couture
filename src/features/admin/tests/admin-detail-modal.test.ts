@@ -1,111 +1,84 @@
 import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { AdminDemand } from "@/features/admin/admin-demand.types";
+import { AdminDetailModal } from "@/features/admin/ui/admin-detail-modal";
 import { handleDemandDialogDismissal } from "@/features/admin/ui/admin-dialog-dismissal";
-import { AdminDemandDetailModal } from "@/features/admin/ui/admin-demand-detail-modal";
 
-const DEMAND_TIMESTAMP_TEXT = "7 Dec 2026, 14:20";
+describe("AdminDetailModal rendering", () => {
+  it("renders nothing when closed", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDetailModal, {
+        isOpen: false,
+        title: "Product details",
+        description: "Product Tailored Linen Blazer in Outerwear.",
+        closeLabel: "Close product details",
+        fields: [{ label: "Name", value: "Tailored Linen Blazer" }],
+        onClose: () => undefined,
+      }),
+    );
 
-const detailedDemand: AdminDemand = {
-  id: "d-modal-1",
-  customerName: "Amira Benali",
-  phone: "0551234567",
-  productId: "1",
-  productName: "Classic Shirt 1",
-  size: "M",
-  measurements: "Chest 92cm, Waist 74cm",
-  notes: "Prefer breathable cotton lining.",
-  status: "pending",
-  createdAt: "2026-12-07T14:20:00Z",
-};
+    expect(html).toBe("");
+  });
 
-const sparseDemand: AdminDemand = {
-  ...detailedDemand,
-  id: "d-modal-2",
-  productId: null,
-  measurements: undefined,
-  notes: undefined,
-};
-
-function renderModal(demand: AdminDemand | null): string {
-  return renderToStaticMarkup(
-    createElement(AdminDemandDetailModal, {
-      demand,
-      onClose: () => undefined,
-      onApproveDemand: () => undefined,
-      onRejectDemand: () => undefined,
-      onCompleteDemand: () => undefined,
-      onDeleteDemand: () => undefined,
-    }),
-  );
-}
-
-describe("AdminDemandDetailModal rendering", () => {
-  it("renders a dialog with a labelled title and description", () => {
-    const html = renderModal(detailedDemand);
+  it("renders dialog semantics, close button, and fields when open", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDetailModal, {
+        isOpen: true,
+        title: "Product details",
+        description: "Product Tailored Linen Blazer in Outerwear.",
+        closeLabel: "Close product details",
+        fields: [
+          { label: "Name", value: "Tailored Linen Blazer" },
+          { label: "Price", value: "249,50\u00a0DA" },
+        ],
+        onClose: () => undefined,
+      }),
+    );
 
     expect(html).toContain('role="dialog"');
     expect(html).toContain('aria-modal="true"');
-    expect(html).toContain('aria-labelledby="admin-demand-detail-title"');
-    expect(html).toContain(
-      'aria-describedby="admin-demand-detail-description"',
+    expect(html).toContain('aria-labelledby="admin-detail-modal-title"');
+    expect(html).toContain('aria-describedby="admin-detail-modal-description"');
+    expect(html).toContain(">Product details<");
+    expect(html).toContain("Product Tailored Linen Blazer in Outerwear.");
+    expect(html).toContain('aria-label="Close product details"');
+    expect(html).toContain(">Name<");
+    expect(html).toContain(">Tailored Linen Blazer<");
+    expect(html).toContain(">Price<");
+    expect(html).toContain("249,50\u00a0DA");
+  });
+
+  it("renders optional subtitle and footer when provided", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDetailModal, {
+        isOpen: true,
+        title: "Demand details",
+        subtitle: "d-modal-1",
+        description: "Demand d-modal-1 from Amira Benali.",
+        closeLabel: "Close demand details",
+        fields: [{ label: "Customer", value: "Amira Benali" }],
+        footer: createElement("button", { type: "button" }, "Approve"),
+        onClose: () => undefined,
+      }),
     );
-    expect(html).toContain('id="admin-demand-detail-title"');
-    expect(html).toContain(">Demand details<");
-    expect(html).toContain(
-      "Demand d-modal-1 from Amira Benali for Classic Shirt 1.",
+
+    expect(html).toContain(">d-modal-1<");
+    expect(html).toContain(">Approve<");
+  });
+
+  it("omits footer wrapper when footer is not provided", () => {
+    const html = renderToStaticMarkup(
+      createElement(AdminDetailModal, {
+        isOpen: true,
+        title: "Product details",
+        description: "Product summary.",
+        closeLabel: "Close product details",
+        fields: [{ label: "Name", value: "Classic Shirt" }],
+        onClose: () => undefined,
+      }),
     );
-  });
 
-  it("renders every demand detail field", () => {
-    const html = renderModal(detailedDemand);
-
-    expect(html).toContain(">Customer<");
-    expect(html).toContain(">Amira Benali<");
-    expect(html).toContain(">Phone<");
-    expect(html).toContain(">0551234567<");
-    expect(html).toContain(">Product<");
-    expect(html).toContain(">Classic Shirt 1<");
-    expect(html).toContain("Product ID: 1");
-    expect(html).toContain(">Size<");
-    expect(html).toContain(">M<");
-    expect(html).toContain(">Measurements<");
-    expect(html).toContain("Chest 92cm, Waist 74cm");
-    expect(html).toContain(">Notes<");
-    expect(html).toContain("Prefer breathable cotton lining.");
-    expect(html).toContain(">Status<");
-    expect(html).toContain(">Pending<");
-    expect(html).toContain(">Created<");
-    expect(html).toContain(DEMAND_TIMESTAMP_TEXT);
-  });
-
-  it("renders the action buttons", () => {
-    const html = renderModal(detailedDemand);
-
-    for (const label of ["Approve", "Reject", "Complete", "Delete"]) {
-      expect(html).toContain(`>${label}<`);
-    }
-  });
-
-  it("shows the not-provided placeholder for missing measurements and notes", () => {
-    const html = renderModal(sparseDemand);
-
-    expect(html.match(/Not provided/g)).toHaveLength(2);
-    expect(html).toContain(">Measurements<");
-    expect(html).toContain(">Notes<");
-  });
-
-  it("shows Product removed when productId is null", () => {
-    const html = renderModal(sparseDemand);
-
-    expect(html).toContain(">Classic Shirt 1<");
-    expect(html).toContain("Product removed");
-    expect(html).not.toContain("Product ID:");
-  });
-
-  it("renders nothing when no demand is selected", () => {
-    expect(renderModal(null)).toBe("");
+    expect(html).not.toContain("border-t border-neutral-200");
   });
 });
 

@@ -64,7 +64,7 @@
 **Research:** none
 
 ## Step 8
-- [ ] **Title:** Consolidate and update detail modal unit tests
+- [x] **Title:** Consolidate and update detail modal unit tests
 
 **Concept:** Aligning test coverage with the unified `AdminDetailModal`.
 
@@ -73,7 +73,7 @@
 **Research:** none
 
 ## Step 9
-- [ ] **Title:** Verify the simplified admin feature
+- [x] **Title:** Verify the simplified admin feature
 
 **Concept:** Final verification of tests, lint, typecheck, and production build.
 
