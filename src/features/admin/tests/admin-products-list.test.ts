@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { AdminProductsList } from "@/features/admin/ui/admin-products-list";
-import { AdminProductDetail } from "@/features/admin/ui/admin-product-detail";
 import type { Product } from "@/features/products/product.types";
 
 const sampleProduct: Product = {
@@ -44,19 +43,5 @@ describe("AdminProductsList rendering states", () => {
     expect(html).toContain(">View</button>");
     expect(html).not.toContain('href="/admin/products/test-1"');
     expect(html).not.toContain("No products found");
-  });
-});
-
-describe("AdminProductDetail rendering", () => {
-  it("renders product name, category, and formatted price", () => {
-    const html = renderToStaticMarkup(
-      createElement(AdminProductDetail, { product: sampleProduct }),
-    );
-
-    expect(html).toContain("Tailored Linen Blazer");
-    expect(html).toContain("Category");
-    expect(html).toContain("Outerwear");
-    expect(html).toContain("Price");
-    expect(html).toContain("249,50\u00a0DA");
   });
 });

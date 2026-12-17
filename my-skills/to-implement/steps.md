@@ -60,3 +60,25 @@
 **How to do it:** Add or extend Vitest tests under `src/features/admin/tests/` to verify that `AdminProductsView` renders `AdminDetailModal` open when `initialSelectedProduct` is provided and closed when omitted, and verify URL sync behavior on open/close/`popstate` transitions. Run the project's lint, format check, and Vitest test suite to confirm everything passes.
 
 **Research:** none
+
+# AFTER REVIEW
+
+**Round 1**
+
+## Step 8
+- [x] **Title:** Remove unused `AdminProductDetail` component
+
+**Concept:** Dead code removal after migrating `/admin/products/[id]` to the modal view.
+
+**How to do it:** Confirm `src/features/admin/ui/admin-product-detail.tsx` has no remaining imports or test references, then delete the unused file.
+
+**Research:** Dead code elimination and component deprecation checks in Next.js App Router projects.
+
+## Step 9
+- [ ] **Title:** Guard `decodeURIComponent` against `URIError` in `AdminProductsView`
+
+**Concept:** Safe URL segment decoding inside a `popstate` browser history listener.
+
+**How to do it:** In `src/features/admin/ui/admin-products-view.tsx` inside `syncSelectionFromUrl`, wrap `decodeURIComponent` in a `try/catch` so malformed percent-encoded path segments resolve `productId` to `null` (clearing selection) instead of throwing `URIError`. Run ESLint, Prettier check on touched files, and Vitest to confirm everything passes.
+
+**Research:** `decodeURIComponent` `URIError` edge cases in browser history listeners.
