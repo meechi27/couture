@@ -28,7 +28,7 @@
 **Research:** none
 
 ## Step 4
-- [ ] **Title:** Create the unified `AdminDetailModal` component
+- [x] **Title:** Create the unified `AdminDetailModal` component
 
 **Concept:** Consolidating duplicate modal structure into one shared detail dialog.
 
