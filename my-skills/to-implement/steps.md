@@ -46,7 +46,7 @@
 **Research:** none
 
 ## Step 6
-- [ ] **Title:** Migrate `AdminProductsView` to `AdminDetailModal`
+- [x] **Title:** Migrate `AdminProductsView` to `AdminDetailModal`
 
 **Concept:** Direct modal usage and removing intermediate product modal layer.
 

@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from "react";
 import type { Product } from "@/features/products/product.types";
-import { AdminProductDetailModal } from "@/features/admin/ui/admin-product-detail-modal";
+import { AdminDetailModal } from "@/features/admin/ui/admin-detail-modal";
 import { AdminProductsList } from "@/features/admin/ui/admin-products-list";
+import { formatPrice } from "@/shared/lib/format-price";
 
 interface AdminProductsViewProps {
   products: readonly Product[];
@@ -26,9 +27,26 @@ export function AdminProductsView({ products }: AdminProductsViewProps) {
         products={products}
         onViewProduct={openProductDetail}
       />
-      <AdminProductDetailModal
-        product={selectedProduct}
+      <AdminDetailModal
+        isOpen={selectedProduct !== null}
+        title="Product details"
+        description={
+          selectedProduct
+            ? `Product ${selectedProduct.name} in ${selectedProduct.category}.`
+            : ""
+        }
+        closeLabel="Close product details"
         onClose={closeProductDetail}
+        fields={
+          selectedProduct
+            ? [
+                { label: "Name", value: selectedProduct.name },
+                { label: "ID", value: selectedProduct.id },
+                { label: "Category", value: selectedProduct.category },
+                { label: "Price", value: formatPrice(selectedProduct.price) },
+              ]
+            : []
+        }
       />
     </>
   );
