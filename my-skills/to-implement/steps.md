@@ -26,7 +26,7 @@
 **Research:** Next.js App Router compatibility with `window.history.pushState` and `popstate` event handling.
 
 ## Step 4
-- [ ] **Title:** Connect `/admin/products` route to the PostgreSQL products store
+- [x] **Title:** Connect `/admin/products` route to the PostgreSQL products store
 
 **Concept:** Opting a Next.js App Router page into request-time database rendering.
 
