@@ -1,21 +1,34 @@
 import { notFound } from "next/navigation";
-import { AdminProductDetail } from "@/features/admin/ui/admin-product-detail";
-import { findProduct } from "@/features/products/lib/find-product";
-import { mockProducts } from "@/features/products/mock-products";
+import { connection } from "next/server";
+import {
+  findAdminProductById,
+  listAdminProducts,
+} from "@/features/admin/server/admin-products-store";
+import { AdminPageHeader } from "@/features/admin/ui/admin-page-header";
+import { AdminProductsView } from "@/features/admin/ui/admin-products-view";
 
-export function generateStaticParams() {
-  return mockProducts.map((product) => ({ id: product.id }));
-}
+export const instant = false;
 
 export default async function AdminProductDetailPage({
   params,
 }: PageProps<"/admin/products/[id]">) {
+  await connection();
   const { id } = await params;
-  const product = findProduct(id);
+  const selectedProduct = await findAdminProductById(id);
 
-  if (!product) {
+  if (!selectedProduct) {
     notFound();
   }
 
-  return <AdminProductDetail product={product} />;
+  const products = await listAdminProducts();
+
+  return (
+    <>
+      <AdminPageHeader title="Products" />
+      <AdminProductsView
+        products={products}
+        initialSelectedProduct={selectedProduct}
+      />
+    </>
+  );
 }

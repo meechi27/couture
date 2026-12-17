@@ -35,7 +35,7 @@
 **Research:** Next.js 16 `cacheComponents` dynamic opt-out using `connection()` and `instant = false`.
 
 ## Step 5
-- [ ] **Title:** Connect `/admin/products/[id]` route to the database store and modal view
+- [x] **Title:** Connect `/admin/products/[id]` route to the database store and modal view
 
 **Concept:** Dynamic deep-link route rendering the list view with a pre-opened modal and `notFound()` handling.
 
