@@ -1,6 +1,6 @@
 # Review patterns to prevent
 
-REVIEW reads this file in full before inspecting code. This list extends and rewrites BUILD's list at senior-engineer level; adding more patterns is welcome, removing existing ones is not. The process in `SKILL.md` does not need to change.
+**#1 Priority: Readability and familiarity.** Prefer direct, plain code over cleverness or fragmentation. REVIEW reads this file in full before inspecting code. This list extends and rewrites BUILD's list at senior-engineer level; adding more patterns is welcome, removing existing ones is not. The process in `SKILL.md` does not need to change.
 
 ## A. Conformance to steps and plan
 
@@ -11,9 +11,9 @@ REVIEW reads this file in full before inspecting code. This list extends and rew
 ## B. Carried over from BUILD, stricter
 
 4. **Naming:** generic names, and names inconsistent with the rest of the project.
-5. **Function size and focus:** functions doing more than one job, or deeply nested.
-6. **Duplication:** copy-pasted logic that should be shared.
-7. **Hardcoded values:** magic numbers and strings that should be named constants or config.
+5. **Function size and focus:** functions that are genuinely hard to follow or mix unrelated work. Do not ask to extract trivial single-use helpers.
+6. **Duplication vs. premature abstraction:** flag real copy-pasted logic (3+ places), and also flag unnecessary helpers, wrappers, or variables created for only 1–2 uses.
+7. **Hardcoded values:** only flag magic numbers/strings that represent real config, shared domain rules, or repeated values (3+ places)—never ask to extract obvious single-use UI labels or one-off strings into constants.
 8. **Style:** departures from the project's existing conventions.
 9. **Comments:** noise that restates the code, or missing where the code cannot explain itself.
 10. **Defensive code:** protection where nothing can fail, or no protection where something can.

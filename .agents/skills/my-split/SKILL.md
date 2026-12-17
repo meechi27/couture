@@ -12,7 +12,7 @@ The user is the one choosing when to run skills. Do your job, then stop. Do not 
 
 ## Hard rules
 
-- **Atomic = one small implementation of one small concept.** If a step touches two concepts, split it.
+- **Atomic = one small implementation of one small concept.** If a step touches two concepts, split it. Do not invent separate files or helper/wrapper abstractions for single-use logic—keep steps aligned with direct, readable code.
 - **No code.** Steps describe how to do the work in technical words. No code, no pseudo-code.
 - **Every step has a checkbox.** Another skill (BUILD) ticks them later.
 - **Never guess silently.** If the plan is vague or missing something a step needs, ask the user **one question at a time** until the gap is filled.
